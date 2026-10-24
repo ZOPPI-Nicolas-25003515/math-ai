@@ -5,7 +5,12 @@ use App\Core\{View,
     Database,
     Router,
     Request};
-use App\Controller\{HomeController,
+
+use App\Controller\{AnalyseiaController,
+    AssistantiaController,
+    ClassiaController,
+    ExerciseiaController,
+    HomeController,
     LoginController,
     LogoutController,
     RegisterController,
@@ -16,8 +21,9 @@ use App\Controller\{HomeController,
     MentionsController,
     SitemapController,
     AiassistantController,
-    Profileresetpassword
-};
+    Profileresetpassword,
+    AddexerciseController,
+    AddclassController};
 use App\Model\UserRepository;
 
 
@@ -32,6 +38,7 @@ session_start();
 $repository = new UserRepository(Database::connexion($root));
 
 $view = new View($root . '/views', ['loggedUser' => $_SESSION['user'] ?? null]);
+
 
 $craft = [
     HomeController::class     => fn() => new HomeController($view),
