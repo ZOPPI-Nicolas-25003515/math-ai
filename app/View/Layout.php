@@ -1,27 +1,27 @@
 <?php
 namespace App\View;
 use App\Model\User;
+use App\View\Container;
 final class Layout extends Component
 {
     /**
      * @param string $title
-     * @param bool $isLogged
+     * @param User $user
      * @param array $content
-     * */
-
+     */
     public function __construct(
             private readonly string $title,
-            private readonly bool $isLogged,
-            private readonly array $content
-    ) {
+            private readonly User $user,
+            private readonly array $content) {
     }
 
     public function render(): string
     {
         $title = $this->e($this->title);
-        $nav = $this->renderAll(!$this->isLogged
-                ? [new Hypertext('/', ['MathAI']),new Hypertext('/aiassistant', ['Assistant IA']), new Hypertext('/loginchoice', ['Connexion']), new Hypertext('/registerchoice', ['Inscription'])]
-                : [new Hypertext('/', ['MathAI']),new Hypertext('/aiassistant', ['Assistant IA']), new Hypertext('/settings', ['Paramètres'])]);
+        $user = $this->user;
+        $nav = $this->renderAll($this->user == null
+                ? [new Hypertext('/', ['MathAI']), ' | ', new Hypertext('/login', ['Connexion']), ' | ', new Hypertext('/register', ['Inscription'])]
+                : [new Hypertext('/', ['MathAI']), ' | ', new Hypertext('/logout', ['Déconnexion'])]);
         $footer = $this->renderAll([new Container('footer',
                 [new Container('ul',[
                         new Container('li',[new Hypertext('/',['Accueil'])]),
@@ -29,38 +29,27 @@ final class Layout extends Component
                         new Container('li',[new Hypertext('/contact',['Nous contacter'])]),
                         new Container('li',[new Hypertext('/mentions',['Mentions légales'])])])],
                 'footer')]);
-        $links = $this->renderAll([new Link ('icon', '/res/image/logoMathAi.ico','type="image/x-icon"'),new Link ('stylesheet', '/res/css/style.css')]);
+        $links = $this->renderAll([new Link ('icon', '/res/image/logoMathAi.ico','image/x-icon'),new Link ('stylesheet', '/res/css/style.css')]);
         $par = $this->renderAll($this->content);
-/*
- * A ajouter :
- * <script src="/res/js/mathjax-config.js"></script>
- * <script defer src="/res/js/mathjax.js"></script>
- */
 
-        return
-                <<<HTML
+        return <<<HTML
                 <!DOCTYPE html>
                 <html lang="fr">
                 <head>
                     <meta charset="UTF-8">
-                    {$links}
-                    
-                    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-                    <script defer src="/res/js/main.js"></script>
-                    <title>{$this->e($title)}</title>
-
+                    <link rel="icon" type="image/x-icon" href="/res/image/logoMathAi.ico">
+                    <link rel="stylesheet" href= "/res/css/style.css">
+                    {$this->e($title)}
                 </head>
                 <body>
                 <header>
-                <nav>
                     {$nav}
-                </nav>
                 </header>
 
                 <main>
                     {$par}
                 </main>
-
+                
                 {$footer}
                 </body>
                 </html>
