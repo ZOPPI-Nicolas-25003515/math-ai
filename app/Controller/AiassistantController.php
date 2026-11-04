@@ -44,7 +44,7 @@ class AiassistantController
                 $answer = $service->ask($question, $model);
             } catch (\Throwable $e) {
                 error_log($e->getMessage());
-                $errors[] = 'Impossible de contacter MathIA pour le moment.';
+                $error = 'Impossible de contacter MathIA pour le moment.';
             }
         }
 
