@@ -1,12 +1,57 @@
 <?php
 
+use App\View\{Alert, Button, Form, Input, Layout, Label, Link, Hypertext, Paragraph, Title, Container, Select, Option};
 use App\Model\UserRepository;
 
 $A_view = $A_view ?? [];
-$error = $A_view['errors'] ?? [];
+$errors = $A_view['errors'] ?? [];
 $userRepository = new UserRepository();
 $subject = $userRepository->takeSubject();
-?>
+
+$option = [];
+
+foreach ($subject as $subjec) {
+    $option = new Option(htmlspecialchars($subjec['id']), [htmlspecialchars($subjec['subject_name'])]);
+}
+echo new Layout('Ajout d exercice', isset($loggedUser), [
+                new Title (1, ['Ajout d exercice']),
+                new Paragraph(
+                        [new Alert ($errors)]),
+                new Container('span',
+                        [new Hypertext('/home', ['Retour']), new Form("/addexercise", "POST",
+                                [new Container('ul',
+                                        [new Container('li',
+                                                [new Paragraph(
+                                                        [new Label('pdf_file', 'pdf_file', [new Container('b', ['Choisiser l exercice en PDF :'])
+                                                        ]), new Input('file', 'pdf_file', 'pdf_file', 'accept=".pdf, application/pdf" required')
+
+                                                        ]
+                                                )]
+                                        ), new Container('li',
+                                                [new Paragraph(
+                                                        [new Select('subject', 'subject',
+                                                                [new Option('', ['-- Choisissez un sujet d exercice --']),$option]
+                                                )]
+                                        ), new Container('li',
+                                                [new Paragraph(
+                                                        [new Select('type', 'subject', [new Option('', ['-- Choisissez le type d exercice --']
+                                                        ), new Option('reponse libre', ['reponse libre']
+                                                        ),new Option('QCM a une reponse',['QCM a une reponse']
+                                                        ),new Option('CM a choix multiple',['CM a choix multiple'])])]
+                                                )]
+                                        ), new Container('li',
+                                                [new Paragraph(
+                                                        [new Select('difficulty', 'subject', [new Option('', ['-- Choisisser la dificulter --']
+                                                        ),new Option('facile', ['facile']
+                                                        ),new Option('moyen',['moyen']
+                                                        ),new Option('dificile',['dificile'])])]
+                                                )]
+                                        ), new Button('submit', '', ['Ajouter'])]
+                                )]
+                        )], "multipart/form-data")
+            ,])
+]);
+/*
 
 <h1>Ajout d'exercice</h1>
 
@@ -50,7 +95,6 @@ if(!empty($error)){?>
                 <label for="dificulte-select">choisiser la dificulter:</label>
 
                 <select name="dificulte" id="dificulte-select" required>
-                    <option value="moyen">moyen</option>
                     <option value="facile">facile</option>
                     <option value="moyen">moyen</option>
                     <option value="dificile">dificile</option>
@@ -61,3 +105,6 @@ if(!empty($error)){?>
     </ul>
     </form>
 </span>
+
+*/
+?>
