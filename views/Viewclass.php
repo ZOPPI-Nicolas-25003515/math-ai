@@ -29,3 +29,5 @@ echo new Layout('viewclass',isset($loggedUser),
         </p>
     </iframe>
 </div>
+*/
+?>

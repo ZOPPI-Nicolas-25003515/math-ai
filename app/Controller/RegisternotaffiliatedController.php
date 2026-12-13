@@ -49,12 +49,12 @@ final class RegisternotaffiliatedController
                 }
             }
         }
-        return $this->view->render('Register', array('errors' => $errors, 'formData' => $request->post));
+        return $this->view->render('Registernotaffiliated', array('errors' => $errors, 'formData' => $request->post));
     }
 
 
-    public function registerForm(): Response
+    public function registernotaffiliatedForm(): Response
     {
-        return $this->view->render('Register', array('errors' => [], 'formData' => []));
+        return $this->view->render('Registernotaffiliated', array('errors' => [], 'formData' => []));
     }
 }

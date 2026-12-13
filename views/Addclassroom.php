@@ -16,16 +16,16 @@ $option3 = [];
 $option4 = [];
 
 foreach ($highSchools as $highSchool) {
-    $option1= new Option(htmlspecialchars($highSchool['id']),[htmlspecialchars($highSchool['high_school_name'])] );
+    $option1[] = new Option(htmlspecialchars($highSchool['id']),[htmlspecialchars($highSchool['high_school_name'])] );
 }
 foreach ($rank as $ranks) {
-    $option2 = new Option(htmlspecialchars($ranks['id']),[htmlspecialchars($ranks['rank_name'])] );
+    $option2[] = new Option(htmlspecialchars($ranks['id']),[htmlspecialchars($ranks['rank_name'])] );
 }
 foreach ($education as $educations) {
-    $option3 = new Option(htmlspecialchars($educations['id']),[htmlspecialchars($educations['education_name'])] );
+    $option3[] = new Option(htmlspecialchars($educations['id']),[htmlspecialchars($educations['education_name'])] );
 }
 foreach ($speciality as $specialities) {
-    $option4 = new Option(htmlspecialchars($specialities['id']),[htmlspecialchars($specialities['speciality_name'])] );
+    $option4[] = new Option(htmlspecialchars($specialities['id']),[htmlspecialchars($specialities['speciality_name'])] );
 }
 
 echo new Layout('Ajout de class',isset($loggedUser),[
@@ -33,7 +33,7 @@ echo new Layout('Ajout de class',isset($loggedUser),[
                 new Paragraph(
                         [new Alert ($errors)]),
                 new Container('span',
-                        [new Hypertext('/home',['Retour']),new Form("/addclass" ,"POST" ,
+                        [new Hypertext('/',['Retour']),new Form("/addclass" ,"POST" ,
                                 [new Container('ul',
                                         [new Container('li',
                                                 [new Paragraph(
@@ -56,19 +56,19 @@ echo new Layout('Ajout de class',isset($loggedUser),[
                                                 )]
                                         ),new Container('li',
                                                 [new Paragraph(
-                                                        [new Select('highschool','highschool',[new Option('',['-- Choisissez le lycée --']),$option1])]
+                                                        [new Select('highschool','highschool',[new Option('',['-- Choisissez le lycée --']),...$option1])]
                                                 )]
                                         ),new Container('li',
                                                 [new Paragraph(
-                                                        [new Select('level','level',[new Option('',['-- Choisissez le niveau --']),$option2])]
+                                                        [new Select('level','level',[new Option('',['-- Choisissez le niveau --']),...$option2])]
                                                 )]
                                         ),new Container('li',
                                                 [new Paragraph(
-                                                        [new Select('education','education',[new Option('',['-- Choisissez le parcours --']),$option3])]
+                                                        [new Select('education','education',[new Option('',['-- Choisissez le parcours --']),...$option3])]
                                                 )]
                                         ),new Container('li',
                                                 [new Paragraph(
-                                                        [new Select('speciality','speciality',[new Option('',['-- Choisissez la specialiter --']),$option4])]
+                                                        [new Select('speciality','speciality',[new Option('',['-- Choisissez la specialiter --']),...$option4])]
                                                 )]
                                         ),new Button('submit','',['Finaliser et Importer'])]
                                 )]

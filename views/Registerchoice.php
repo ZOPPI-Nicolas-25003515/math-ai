@@ -15,3 +15,5 @@ echo new Layout('Registerchoice',isset($loggedUser), [
         <a href="/registernotaffiliated">Non affilier</a>
     </ul>
 </span>
+*/
+?>

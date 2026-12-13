@@ -1,11 +1,11 @@
 <?php
 namespace App\Model;
 use Nette\Utils\DateTime;
-use Core\Database;
+use App\Core\Database;
 final class UserRepository {
     public \PDO $pdo;
     public function __construct(?\PDO $pdo = null) {
-        $this->pdo =$pdo ?? Database::getPdo();
+        $this->pdo =$pdo ?? Database::connexion();
     }
 
     public function findByEmail(string $email): ?User
@@ -25,7 +25,7 @@ final class UserRepository {
         return $stmt->fetch() ? true : false;
     }
 
-    public function createUser(string $username, string $usersurname,string $email, string $password): ?User {
+    public function createUser(string $username, string $usersurname,string $email = '', string $password): ?User {
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
         $stmt = $this->pdo->prepare('INSERT INTO Users (user_name ,user_surname ,mail ,hached_password ) VALUES (:user_name ,:user_surname ,:mail ,:hached_password)');
         $stmt->execute(['user_name' => $username,'user_surname' => $usersurname,'mail'=> $email,'hached_password' => $hashed_password ]);
@@ -62,7 +62,7 @@ final class UserRepository {
         $username = $user->getUsername();
         $usersurname = $user->getUsersurname();
         $email = $user->getEmail();
-        return new Teacher ($id, $username, $usersurname, $email, $password);
+        return new Teacher ($id, $username, $usersurname);
     }
 
     public function setResetToken(string $email,string $reset_token,string $expiry): bool {
@@ -110,6 +110,13 @@ final class UserRepository {
         return new Teacher($id, $teacherid, $highschoolid);
     }
 
+    public function getTeacherId(int $id)
+    {
+        $stmt = $this->pdo->prepare('SELECT id FROM Teacher WHERE teacher_id = :teacher_id');
+        $stmt->execute(['teacher_id' => $id]);
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
     public function createNotAffiliated(int $notaffiliatedid, int $titleid = 1): NotAffiliated
     {
         $stmt = $this->pdo->prepare('INSERT INTO Not_affiliated (not_affiliated_id ,title_id) VALUES (:not_affiliated_id, :title_id )');
@@ -135,13 +142,20 @@ final class UserRepository {
         return new ParticipantClassroom($classroomid, $studentid);
     }
 
-    public function createStudent(int $student_id,int $high_school_id,int $title_id = 1,int $rank_id,int $education_id,int $speciality_id)
+    public function createStudent(int $student_id,string $studentsurname,int $high_school_id,int $rank_id,int $education_id,int $speciality_id,int $title_id = 1)
     {
-        $stmt = $this->pdo->prepare('INSERT INTO Classroom ( 	student_id ,high_school_id ,title_id ,rank_id ,education_id ,speciality_id) VALUES (:student_id, :high_school_id, :title_id, :rank_id, :education_id, :speciality_id )');
-        $stmt->execute(['student_id' => $student_id, 'high_school_id' => $high_school_id, 'title_id' => $title_id, 'rank_id' => $rank_id, 'education_id' => $education_id, 'speciality_id' => $speciality_id]);
+        $stmt = $this->pdo->prepare('INSERT INTO Student ( 	student_id ,student_name ,high_school_id ,title_id ,rank_id ,education_id ,speciality_id) VALUES (:student_id,:studentname, :high_school_id, :title_id, :rank_id, :education_id, :speciality_id )');
+        $stmt->execute(['student_id' => $student_id, 'studentname' => $studentsurname, 'high_school_id' => $high_school_id, 'title_id' => $title_id, 'rank_id' => $rank_id, 'education_id' => $education_id, 'speciality_id' => $speciality_id]);
         $id = $this->pdo->lastInsertId();
         $id = (int) $id;
-        return new Student($id, $student_id , $high_school_id ,$title_id ,$rank_id, $education_id ,$speciality_id);
+        return new Student($id, $student_id ,$studentsurname, $high_school_id ,$title_id ,$rank_id, $education_id ,$speciality_id);
+    }
+
+    public function countStudent(string $nom, string $prenom): int
+    {
+        $stmt = $this->pdo->prepare('SELECT id FROM Users WHERE user_name = :nom AND user_surname = :prenom');
+        $stmt->execute(['nom' => $nom, 'prenom' => $prenom]);
+        return $stmt->rowCount();
     }
 
     public function classTitleTeacher(int $teacherid, int $subject)
@@ -189,15 +203,15 @@ final class UserRepository {
     }
 
     public function deleteExercise(string $pathname, int $teacherid): Exercise {
-        $class = $this->findByPath($pathname);
-        if ($class === null) {
-            throw new \InvalidArgumentException('Aucun cour trouvé.');
+        $exercise = $this->findExerciseByPath($pathname);
+        if ($exercise === null) {
+            throw new \InvalidArgumentException('Aucun$exercise trouvé.');
         }
 
         $stmt = $this->pdo->prepare('DELETE FROM Exercise WHERE path_name = :path_name AND teacher_id = :teacherid');
         $stmt->execute(['path_name' => $pathname,'teacher_id' => $teacherid]);
 
-        return $class;
+        return $exercise;
     }
 
     public function takeHighSchool()
@@ -225,7 +239,7 @@ final class UserRepository {
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    public function findByPath(string $path): ?Classes{
+    public function findClassesByPath(string $path): ?Classes{
         $stmt = $this->pdo->prepare('SELECT id ,teacher_id ,subject_id ,title ,path_name FROM Class WHERE path_name = :path_name ');
         $stmt->execute(['path_name' => $path]);
         $classes = $stmt->fetch(\PDO::FETCH_ASSOC);

@@ -11,14 +11,14 @@ $subject = $userRepository->takeSubject();
 $option = [];
 
 foreach ($subject as $subjec) {
-    $option = new Option(htmlspecialchars($subjec['id']), [htmlspecialchars($subjec['subject_name'])]);
+    $option[] = new Option(htmlspecialchars($subjec['id']), [htmlspecialchars($subjec['subject_name'])]);
 }
 echo new Layout('Ajout d exercice', isset($loggedUser), [
                 new Title (1, ['Ajout d exercice']),
                 new Paragraph(
                         [new Alert ($errors)]),
                 new Container('span',
-                        [new Hypertext('/home', ['Retour']), new Form("/addexercise", "POST",
+                        [new Hypertext('/', ['Retour']), new Form("/addexercise", "POST",
                                 [new Container('ul',
                                         [new Container('li',
                                                 [new Paragraph(
@@ -30,7 +30,7 @@ echo new Layout('Ajout d exercice', isset($loggedUser), [
                                         ), new Container('li',
                                                 [new Paragraph(
                                                         [new Select('subject', 'subject',
-                                                                [new Option('', ['-- Choisissez un sujet d exercice --']),$option]
+                                                                [new Option('', ['-- Choisissez un sujet d exercice --']),...$option]
                                                 )]
                                         ), new Container('li',
                                                 [new Paragraph(
