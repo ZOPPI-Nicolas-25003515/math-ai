@@ -15,7 +15,7 @@ echo new Layout ('Register not_affiliated',isset($loggedUser),[
         new Title (1,['Inscription']),
         new Paragraph([new Alert ($errors)]),
         new Container ('span',[
-                new Form('/register','post',[
+                new Form('/registernotaffiliated','post',[
                         new Container('ul',[
                                 new Container ('li',[
                                                 new Label('name','name',['Nom']),
@@ -99,3 +99,5 @@ if(!empty($error)){?>
    </form>
    <p>vous avez déjà un compte ? Connectez vous <a href="/login">ici</a></p>
 </span>
+*/
+?>

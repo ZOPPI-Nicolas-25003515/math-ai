@@ -10,7 +10,7 @@ $highSchools = $userRepository->takeHighSchool();
 $option = [];
 
 foreach ($highSchools as $school) {
-    $option = new Option(htmlspecialchars($school['id']), [htmlspecialchars($school['high_school_name'])]);
+    $option[] = new Option(htmlspecialchars($school['id']), [htmlspecialchars($school['high_school_name'])]);
 }
 
 
@@ -21,11 +21,11 @@ foreach ($highSchools as $school) {
  * @var array $errors
  */
 
-echo new Layout ('Register not_affiliated',isset($loggedUser),[
+echo new Layout ('Register teacher',isset($loggedUser),[
         new Title (1,['Inscription']),
         new Paragraph([new Alert ($errors)]),
         new Container ('span',[
-                new Form('/register','post',[
+                new Form('/registerteacher','post',[
                         new Container('ul',[
                                 new Container ('li',[
                                                 new Label('name','name',['Nom']),
@@ -54,7 +54,7 @@ echo new Layout ('Register not_affiliated',isset($loggedUser),[
                                 ),
                                 new Container ('li',
                                         [new Select('high_school', 'high_school',
-                                                [new Option('', ['-- Choisissez un lycée --']),$option]
+                                                [new Option('', ['-- Choisissez un lycée --']),...$option]
                                         )]
                                 ),
                                 new Button('submit','',['S\'inscrire'])
@@ -130,3 +130,5 @@ if(!empty($error)){?>
    </form>
    <p>vous avez déjà un compte ? Connectez vous <a href="/login">ici</a></p>
 </span>
+*/
+?>
