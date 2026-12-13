@@ -7,6 +7,7 @@ class Student
     public function __construct(
         public readonly int    $id,
         public readonly int $student_id,
+        public readonly string $student_surname,
         public readonly int $high_school_id,
         public readonly int $title_id,
         public readonly int $rank_id,
@@ -22,6 +23,10 @@ class Student
 
     public function getStudentId(): int{
         return $this->student_id;
+    }
+
+    public function getStudentSurname(): string{
+        return $this->student_surname;
     }
 
     public function getHighSchoolId(): int{

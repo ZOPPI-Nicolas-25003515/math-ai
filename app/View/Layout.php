@@ -20,7 +20,7 @@ final class Layout extends Component
     {
         $title = $this->e($this->title);
         $nav = $this->renderAll(!$this->isLogged
-                ? [new Hypertext('/', ['MathAI']),new Hypertext('/aiassistant', ['Assistant IA']), new Hypertext('/login', ['Connexion']), new Hypertext('/register', ['Inscription'])]
+                ? [new Hypertext('/', ['MathAI']),new Hypertext('/aiassistant', ['Assistant IA']), new Hypertext('/loginchoice', ['Connexion']), new Hypertext('/registerchoice', ['Inscription'])]
                 : [new Hypertext('/', ['MathAI']),new Hypertext('/aiassistant', ['Assistant IA']), new Hypertext('/settings', ['Paramètres'])]);
         $footer = $this->renderAll([new Container('footer',
                 [new Container('ul',[

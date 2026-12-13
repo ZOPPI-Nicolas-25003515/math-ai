@@ -12,7 +12,7 @@ final class RegisterteacherController
         $this->view = $view;
     }
 
-    public function registernotaffiliatedAction(): Response
+    public function registerteacherAction(Request $request): Response
     {
         $errors = [];
         $success = false;
@@ -42,17 +42,18 @@ final class RegisterteacherController
                     $errors[] = 'Un compte existe déjà avec cet email.';
                 }else{
                     $user = $this->repository->createUser($teachername, $surname, $email, $password, );
-                    $teacher = $this->repository->createTeacher($email, $highschoolid);
+                    $teacher = $this->repository->createTeacher($user->id, $highschoolid);
                     $request->setSession('id', $user->id);
                     $request->setSession('email', $user->mail);
-                    $request->setSession('user', ['id' => $user->id, 'email' => $user->mail, 'role' => 'not_affiliated']);
+                    $request->setSession('role', 'teacher');
+                    $request->setSession('user', ['id' => $user->id, 'email' => $user->mail, 'role' => 'teacher']);
                     return Response::redirect('/');
                 }
             }
         }
-        return $this->view->render('Register', array( 'errors' => $errors, 'formData' => $request->post));
+        return $this->view->render('Registerteacher', array( 'errors' => $errors, 'formData' => $request->post));
     }
-    public function registerForm(): Response {
-        return $this->view->render('Register', array( 'errors' => [], 'formData' => []));
+    public function registerteacherForm(): Response {
+        return $this->view->render('Registerteacher', array( 'errors' => [], 'formData' => []));
     }
 }

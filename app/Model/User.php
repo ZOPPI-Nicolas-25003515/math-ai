@@ -5,7 +5,7 @@ public function __construct(
     public readonly int $id,
     public readonly string $username,
     public readonly string $usersurname,
-    public readonly string $mail,
+    public readonly string $mail = '',
     public readonly string $passwordhash,
 ) {}
 

@@ -11,11 +11,11 @@ echo new Layout('Site map',isset($loggedUser),[new Container('section',[
             ]) ,
             new Container('li',[
                     new Title (3,[
-                            new Hypertext('/register',['Inscription'])])
+                            new Hypertext('/registerchoice',['Inscription'])])
             ]),
             new Container('li',[
                     new Title (3,[
-                            new Hypertext('/login',['Connexion'])])
+                            new Hypertext('/loginchoice',['Connexion'])])
             ]),
             new Container('li',[
                     new Title (3,[

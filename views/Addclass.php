@@ -10,14 +10,14 @@ $subject = $userRepository->takeSubject();
 $option = [];
 
 foreach ($subject as $subjec) {
-    $option = new Option(htmlspecialchars($subjec['id']),[htmlspecialchars($subjec['subject_name'])] );
+    $option[] = new Option(htmlspecialchars($subjec['id']),[htmlspecialchars($subjec['subject_name'])] );
 }
 echo new Layout('Ajout de cours',isset($loggedUser),[
                 new Title (1,['Ajout de cours']),
                 new Paragraph(
                         [new Alert ($errors)]),
                 new Container('span',
-                        [new Hypertext('/home',['Retour']),new Form("/addclass" ,"POST" ,
+                        [new Hypertext('/',['Retour']),new Form("/addclass" ,"POST" ,
                                 [new Container('ul',
                                         [new Container('li',
                                                 [new Paragraph(
@@ -35,7 +35,7 @@ echo new Layout('Ajout de cours',isset($loggedUser),[
                                                 )]
                                         ),new Container('li',
                                                 [new Paragraph(
-                                                        [new Select('subject','subject',[$option])]
+                                                        [new Select('subject','subject',[...$option])]
                                                 )]
                                         ),new Button('submit','',['Finaliser et Importer'])]
                                 )]

@@ -11,15 +11,12 @@ echo new Layout ('Login',isset($loggedUser),
         new Container ('span',[
             new Container('ul',[
 
-                new Paragraph([new Hypertext('/login',['Professeur'])]),
+                new Paragraph([new Hypertext('/loginteacher',['Professeur'])]),
 
                 new Paragraph([new Hypertext('/loginstudent',['Eleve'])]),
 
-                new Paragraph([new Hypertext('/login',['Non affilier'])]),
+                new Paragraph([new Hypertext('/loginnotaffiliated',['Non affilier'])]),
             ])
         ])
-        ,new Paragraph(['Vous n\'avez pas de compte ? Inscrivez-vous ',
-        new Hypertext('/register',['ici']), '.'])
-        ,new Paragraph([new Hypertext('/forgottenpassword',['Mot de passe oublié ?'])])
     ]);
 
