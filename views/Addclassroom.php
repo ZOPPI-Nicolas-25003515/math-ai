@@ -1,6 +1,6 @@
 <?php
 
-use App\View\{Alert,Button,Form,Input,Layout,Label,Link,Hypertext,Paragraph,Title,Container,Select,Option};
+use App\View\{Alert, Button, Form, Input, Layout, Label, Link, Hypertext, Paragraph, Title, Container, Select, Option, RawHtml};
 use App\Model\UserRepository;
 
 $A_view = $A_view ?? [];
@@ -33,7 +33,7 @@ echo new Layout('Ajout de class',isset($loggedUser),[
                 new Paragraph(
                         [new Alert ($errors)]),
                 new Container('span',
-                        [new Hypertext('/',['Retour']),new Form("/addclass" ,"POST" ,
+                        [new Hypertext('/',['Retour']),new Form("/addclassroom" ,"POST" ,
                                 [new Container('ul',
                                         [new Container('li',
                                                 [new Paragraph(
@@ -72,8 +72,9 @@ echo new Layout('Ajout de class',isset($loggedUser),[
                                                 )]
                                         ),new Button('submit','',['Finaliser et Importer'])]
                                 )]
-                        )],"multipart/form-data")
-            ,]
+                        ,"enctype=multipart/form-data")])
+            ,
+        ]
 );
 /*
 
