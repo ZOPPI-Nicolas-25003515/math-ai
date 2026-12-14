@@ -7,6 +7,14 @@ use RuntimeException;
 class OpenRouterService
 
 {
+    public const MODELS = [
+        'openai/gpt-4o-mini'                       => 'GPT-4o mini',
+        'anthropic/claude-haiku-4.5'               => 'Claude Haiku 4.5',
+        'mistralai/mistral-small-3.2-24b-instruct' => 'Mistral Small 3.2',
+        'meta-llama/llama-3.1-8b-instruct'         => 'Llama 3.1 8B',
+    ];
+
+    public const DEFAULT_MODEL = 'openai/gpt-4o-mini';
 
     private function fixLatex(string $texte): string
     {

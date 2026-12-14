@@ -6,14 +6,6 @@ use App\Service\OpenRouterService;
 
 class AiassistantController
 {
-    private const MODELS = [
-        'openai/gpt-4o-mini'                => 'GPT-4o',
-        'meta-llama/llama-3.1-8b-instruct'  => 'Llama 3.1 8B',
-        
-    ];
-
-    private const DEFAULT_MODEL = 'openai/gpt-4o-mini';
-
     private View $view;
     public function __construct(View $view) {
         $this->view = $view;
@@ -24,27 +16,27 @@ class AiassistantController
                 'errors' => [],
                 'question' => '',
                 'formData' => [],
-                'models' => self::MODELS,
-                'model' => self::DEFAULT_MODEL)
+                'models' => OpenRouterService::MODELS,
+                'model' => OpenRouterService::DEFAULT_MODEL)
         );
     }
 
     public function aiassistantAction(Request $request): Response
     {
-        $question = trim($request->post('question') ?? '');
-        $model = $request->post('model');
-        $model = is_string($model) ? trim($model) : self::DEFAULT_MODEL;
         $answer = '';
         $errors = [];
+        $question = trim($request->post('question') ?? '');
+        $model = $request->post('model');
+        $model = is_string($model) ? trim($model) : OpenRouterService::DEFAULT_MODEL;
 
         if ($question === '' || mb_strlen($question) > 2000) {
             $errors[] = 'Saisis une question de 1 à 2000 caractères.';
-        } 
+        }
 
-        if (!array_key_exists($model, self::MODELS)) {
-        $errors[] = 'Modèle invalide.';
-        $model = self::DEFAULT_MODEL;
-    }
+        if (!array_key_exists($model, OpenRouterService::MODELS)) {
+            $errors[] = 'Modèle invalide.';
+            $model = OpenRouterService::DEFAULT_MODEL;
+        }
 
         if ($errors === []) {
             try {
@@ -52,15 +44,16 @@ class AiassistantController
                 $answer = $service->ask($question, $model);
             } catch (\Throwable $e) {
                 error_log($e->getMessage());
-                $errors[] = 'Erreur : ' . $e->getMessage();
+                $errors[] = 'Impossible de contacter MathIA pour le moment.';
             }
         }
+
         return $this->view->render('Aiassistant', [
             'answer'   => $answer,
             'errors'   => $errors,
             'question' => $question,
             'formData' => $request->post,
-            'models'   => self::MODELS,
+            'models'   => OpenRouterService::MODELS,
             'model'    => $model,
         ]);
     }
