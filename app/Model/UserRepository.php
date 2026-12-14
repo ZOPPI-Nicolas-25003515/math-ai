@@ -25,7 +25,7 @@ final class UserRepository {
         return $stmt->fetch() ? true : false;
     }
 
-    public function createUser(string $username, string $usersurname,string $email = '', string $password): ?User {
+    public function createUser(string $username, string $usersurname, string $password,string $email = null): ?User {
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
         $stmt = $this->pdo->prepare('INSERT INTO Users (user_name ,user_surname ,mail ,hached_password ) VALUES (:user_name ,:user_surname ,:mail ,:hached_password)');
         $stmt->execute(['user_name' => $username,'user_surname' => $usersurname,'mail'=> $email,'hached_password' => $hashed_password ]);
@@ -62,7 +62,7 @@ final class UserRepository {
         $username = $user->getUsername();
         $usersurname = $user->getUsersurname();
         $email = $user->getEmail();
-        return new Teacher ($id, $username, $usersurname);
+        return new User($id, $username, $usersurname);
     }
 
     public function setResetToken(string $email,string $reset_token,string $expiry): bool {
@@ -110,11 +110,13 @@ final class UserRepository {
         return new Teacher($id, $teacherid, $highschoolid);
     }
 
-    public function getTeacherId(int $id)
+    public function getTeacherId(int $id): ?int
     {
         $stmt = $this->pdo->prepare('SELECT id FROM Teacher WHERE teacher_id = :teacher_id');
         $stmt->execute(['teacher_id' => $id]);
-        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        $result = $stmt->fetchColumn();
+
+        return $result !== false ? (int) $result : null;
     }
 
     public function createNotAffiliated(int $notaffiliatedid, int $titleid = 1): NotAffiliated
@@ -137,7 +139,7 @@ final class UserRepository {
 
     public function createParticipantClassroom(int $classroomid, int $studentid ): ParticipantClassroom
     {
-        $stmt = $this->pdo->prepare('INSERT INTO Classroom (classroom_id ,student_id) VALUES (:classroom_id, :student_id )');
+        $stmt = $this->pdo->prepare('INSERT INTO Participant_classroom (classroom_id ,student_id) VALUES (:classroom_id, :student_id )');
         $stmt->execute(['classroom_id' => $classroomid, 'student_id' => $studentid]);
         return new ParticipantClassroom($classroomid, $studentid);
     }

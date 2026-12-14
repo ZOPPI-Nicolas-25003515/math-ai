@@ -5,7 +5,7 @@ public function __construct(
     public readonly int $id,
     public readonly string $username,
     public readonly string $usersurname,
-    public readonly string $mail = '',
+    public readonly ?string $mail = '',
     public readonly string $passwordhash,
 ) {}
 
@@ -25,7 +25,7 @@ public function __construct(
     return $this->usersurname;
     }
 
-    public function getEmail(): string {
+    public function getEmail(): ?string {
     return $this->mail;
     }
 
