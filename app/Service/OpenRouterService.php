@@ -8,15 +8,15 @@ class OpenRouterService
 
 {
 
-    private function corrigerLatex(string $texte): string
+    private function fixLatex(string $texte): string
     {
         // 1. Protéger les formules déjà correctement délimitées
-        $protegees = [];
+        $protected = [];
         $texte = preg_replace_callback(
             '~(\\\\\[.*?\\\\\]|\\\\\(.*?\\\\\)|\$\$.*?\$\$)~s',
-            function ($m) use (&$protegees) {
-                $cle = '@@MATH' . count($protegees) . '@@';
-                $protegees[$cle] = $m[0];
+            function ($m) use (&$protected) {
+                $cle = '@@MATH' . count($protected) . '@@';
+                $protected[$cle] = $m[0];
                 return $cle;
             },
             $texte
@@ -37,10 +37,10 @@ class OpenRouterService
         );
 
         // 4. Restaurer les formules protégées
-        return strtr($texte, $protegees);
+        return strtr($texte, $protected);
     }
 
-    public function ask(string $question): string
+    public function ask(string $question, string $model): string
     {
         $apiKey = getenv('OPENROUTER_API_KEY');
 
@@ -50,11 +50,8 @@ class OpenRouterService
             );
         }
 
-
-
         $data = [
-            'model' => 'openai/gpt-4o-mini',
-
+            'model' => $model,
             'messages' => [
                 [
                     'role' => 'system',
@@ -155,7 +152,7 @@ PROMPT
         }
 
         // Correction automatique du LaTeX
-        $answer = $this->corrigerLatex($answer);
+        $answer = $this->fixLatex($answer);
 
         return $answer;
     }
