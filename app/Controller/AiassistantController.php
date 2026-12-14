@@ -9,6 +9,7 @@ class AiassistantController
     private const MODELS = [
         'openai/gpt-4o-mini'                => 'GPT-4o',
         'meta-llama/llama-3.1-8b-instruct'  => 'Llama 3.1 8B',
+        
     ];
 
     private const DEFAULT_MODEL = 'openai/gpt-4o-mini';
