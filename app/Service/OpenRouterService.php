@@ -40,7 +40,7 @@ class OpenRouterService
         return strtr($texte, $protegees);
     }
 
-    public function ask(string $question): string
+    public function ask(string $question, string $modele): string
     {
         $apiKey = getenv('OPENROUTER_API_KEY');
 
@@ -50,11 +50,8 @@ class OpenRouterService
             );
         }
 
-
-
         $data = [
-            'model' => 'openai/gpt-4o-mini',
-
+            'model' => $modele,
             'messages' => [
                 [
                     'role' => 'system',

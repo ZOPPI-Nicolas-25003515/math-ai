@@ -1,5 +1,5 @@
 <?php
-use App\Tags\{Alert,Textarea,Button,Strong,Form,Input,Label,Layout,Link,Hypertext,Paragraph,Title,Container,RawHtml};
+use App\Tags\{Alert,Textarea,Button,Strong,Form,Input,Label,Layout,Link,Hypertext,Paragraph,Title,Container,RawHtml,Select};
 use App\Libs\Parsedown;
 function markdownWithMaths(string $text): string
 {
@@ -34,7 +34,10 @@ echo new Layout (
                         new Title(1,['MathAI']),
                     new Paragraph(['Pose ta question à la LLM']),
                     new Form ('/aiassistant','post',[
-                            new Label('question','question',['Version : Chat GPT 4']),
+                            new Label('model','model',['Modèle']),
+                        new Select('model', $models ?? [], $model ?? '', 'required'),
+
+                            new Label('question','question',['Ta question']),
                         new Textarea('question','question',5,2000,'Exemple : Résous 2x + 5 = 15','required',[htmlspecialchars($question ?? '', ENT_QUOTES, 'UTF-8')]),
                         new Button('submit','',['Envoyer'])
                     ]),
