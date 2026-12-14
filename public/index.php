@@ -6,7 +6,7 @@ use App\Core\{View,
     Router,
     Request};
 
-use App\Controller\{AccountsettingsController,
+use App\Controller\{
     AddanswerexerciseController,
     AddclassController,
     AddclassroomController,
@@ -46,7 +46,6 @@ $repository = new UserRepository(Database::connexion($root));
 $view = new View($root . '/views', ['loggedUser' => $_SESSION['user'] ?? null]);
 
 $craft = [
-    AccountsettingsController::class => fn() => new AccountsettingsController($repository,$view),
     AddanswerexerciseController::class=> fn() => new AddanswerexerciseController($view),
     AddclassController::class=> fn() => new AddclassController($repository,$view),
     AddclassroomController::class=> fn() => new AddclassroomController($repository,$view),

@@ -13,7 +13,7 @@ final class RegisternotaffiliatedController
         $this->view = $view;
     }
 
-    public function registernotaffiliatedAction(): Response
+    public function registernotaffiliatedAction(Request $request): Response
     {
         $errors = [];
         $success = false;
@@ -40,7 +40,7 @@ final class RegisternotaffiliatedController
                 if ($this->repository->emailExists($email)) {
                     $errors[] = 'Un compte existe déjà avec cet email.';
                 } else {
-                    $user = $this->repository->createUser($teachername, $surname, $email, $password);
+                    $user = $this->repository->createUser($teachername, $surname,$password,$email);
                     $teacher = $this->repository->createNotAffiliated($user->id);
                     $request->setSession('id', $user->id);
                     $request->setSession('email', $user->mail);

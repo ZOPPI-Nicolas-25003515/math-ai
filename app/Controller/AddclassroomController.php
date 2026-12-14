@@ -23,18 +23,27 @@ final class AddclassroomController
             $educationid = $request->post('education') ?? '';
             $specialityid =$request->post('speciality') ?? '';
 
-            $teacherid = (int) $request->get('user')['id'];;
+            $user = $request->session('user');
+            $userId = $user['id'] ?? null;
+
+            $teacherid = (int) $this->repository->getTeacherid($userId);;
 
             $fileTmpPath = $_FILES['csv_file']['tmp_name'];
 
+            while (ob_get_level() > 0) {
+                ob_end_clean();
+            }
+
             header('Content-Type: text/csv; charset=utf-8');
             header('Content-Disposition: attachment; filename="utilisateurs_avec_mdp.csv"');
+            header('Cache-Control: no-store, no-cache, must-revalidate');
 
             $output = fopen('php://output', 'w');
 
             if (($handle = fopen($fileTmpPath, 'r')) !== FALSE) {
 
                 $isFirstRow = true;
+                $classroom = $this->repository->createClassroom($teacherid,$titleclass);
 
                 while (($data = fgetcsv($handle, 1000, ',')) !== FALSE) {
                     if ($isFirstRow) {
@@ -52,10 +61,9 @@ final class AddclassroomController
 
                         $studentname = $nom . '_' . $prenom . '_' . (string)$nbstudent;
 
-                        $classroom = $this->repository->createClassroom($teacherid,$titleclass);
-                        $user = $this->repository->createUser($nom,$prenom,'',$hashedPassword);
+                        $user = $this->repository->createUser($nom,$prenom,$hashedPassword);
                         $student = $this->repository->createStudent($user->id,$studentname,$highschoolid,$levelid,$educationid,$specialityid);
-                        $participant = $this->repository->createParticipantClassroom($student->id,$classroom->id);
+                        $participant = $this->repository->createParticipantClassroom($classroom->id, $student->id);
 
                         $row = [...$data, $studentname, $plainPassword];
                     }
@@ -67,9 +75,9 @@ final class AddclassroomController
             }
 
             fclose($output);
-            return Response::redirect('/');
+            exit;
         }
-        return $this->view->render('Addclassroom', array('errors' => [], 'formData' => []));
+        return $this->view->render('Addclassroom', array('errors' => ['bonjour'], 'formData' => []));
     }
     public function addclassroomForm(): Response
     {

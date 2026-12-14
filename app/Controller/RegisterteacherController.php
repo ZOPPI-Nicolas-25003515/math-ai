@@ -41,7 +41,7 @@ final class RegisterteacherController
                 if ($this->repository->emailExists($email)) {
                     $errors[] = 'Un compte existe déjà avec cet email.';
                 }else{
-                    $user = $this->repository->createUser($teachername, $surname, $email, $password, );
+                    $user = $this->repository->createUser($teachername, $surname, $password, $email );
                     $teacher = $this->repository->createTeacher($user->id, $highschoolid);
                     $request->setSession('id', $user->id);
                     $request->setSession('email', $user->mail);
