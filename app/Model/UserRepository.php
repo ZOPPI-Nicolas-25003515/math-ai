@@ -153,6 +153,30 @@ final class UserRepository {
         return new Student($id, $student_id ,$studentsurname, $high_school_id ,$title_id ,$rank_id, $education_id ,$speciality_id);
     }
 
+    public function findStudent(string $name): ?User
+    {
+        $stmt = $this->pdo->prepare('SELECT U.id ,user_name ,user_surname ,mail ,hached_password FROM Users U JOIN Student S ON U.id = S.student_id WHERE S.student_name = :name');
+        $stmt->execute(['name' => $name]);
+        $user = $stmt->fetch(\PDO::FETCH_ASSOC);
+        if (!$user) {
+            return null;
+        } else {
+            return new User($user['id'], $user['user_name'], $user['user_surname'], $user['mail'], $user['hached_password']);
+        }
+    }
+
+    public function findAdministrator(string $mail): ?User
+    {
+        $stmt = $this->pdo->prepare('SELECT id ,administrator_name ,surname  ,mail ,hached_password FROM Administrator WHERE mail = :mail');
+        $stmt->execute(['mail' => $mail]);
+        $user = $stmt->fetch(\PDO::FETCH_ASSOC);
+        if (!$user) {
+            return null;
+        } else {
+            return new User($user['id'], $user['user_name'], $user['user_surname'], $user['mail'], $user['hached_password']);
+        }
+    }
+
     public function countStudent(string $nom, string $prenom): int
     {
         $stmt = $this->pdo->prepare('SELECT id FROM Users WHERE user_name = :nom AND user_surname = :prenom');
