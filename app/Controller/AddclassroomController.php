@@ -55,13 +55,11 @@ final class AddclassroomController
 
                         $plainPassword = bin2hex(random_bytes(12));
 
-                        $hashedPassword = password_hash($plainPassword, PASSWORD_BCRYPT);
-
                         $nbstudent = $this->repository->countStudent($nom, $prenom) + 1;
 
                         $studentname = $nom . '_' . $prenom . '_' . (string)$nbstudent;
 
-                        $user = $this->repository->createUser($nom,$prenom,$hashedPassword);
+                        $user = $this->repository->createUser($nom,$prenom,$plainPassword);
                         $student = $this->repository->createStudent($user->id,$studentname,$highschoolid,$levelid,$educationid,$specialityid);
                         $participant = $this->repository->createParticipantClassroom($classroom->id, $student->id);
 
