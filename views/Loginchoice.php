@@ -16,6 +16,8 @@ echo new Layout ('Login',isset($loggedUser),
                 new Paragraph([new Hypertext('/loginstudent',['Eleve'])]),
 
                 new Paragraph([new Hypertext('/loginnotaffiliated',['Non affilier'])]),
+
+                new Paragraph([new Hypertext('/loginadministrator',['Administrateur'])]),
             ])
         ])
     ]);

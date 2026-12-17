@@ -1,4 +1,3 @@
-
 <?php
 namespace App\Controller;
 use App\Core\{View,Request,Response};

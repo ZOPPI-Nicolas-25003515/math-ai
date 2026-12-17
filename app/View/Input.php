@@ -8,7 +8,8 @@ final class Input extends Component
         private readonly string $label,
         private readonly string $type = 'text',
         private readonly string $value = '',
-        private readonly string $class = ''
+        private readonly string $class = '',
+        private readonly string $optional = ''
     ) {
     }
 
@@ -19,11 +20,12 @@ final class Input extends Component
         $type = $this->e($this->type);
         $value = $this->e($this->value);
         $class = $this->e($this->class);
+        $optional = $this->optional;
 
         return ($class == '') ?
             <<<HTML
                 <label for="{$name}">{$label}</label><br>
-                <input type="{$type}" id="{$name}" name="{$name}" value="{$value}" required>
+                <input type="{$type}" id="{$name}" name="{$name}" value="{$value}" {$optional} required>
             HTML
             :
             <<<HTML

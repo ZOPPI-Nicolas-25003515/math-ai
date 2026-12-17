@@ -42,16 +42,12 @@ echo new Layout('Ajout de class',isset($loggedUser),[
                                                 )]
                                         ),new Container('li',
                                                 [new Paragraph(
-                                                        [new Label('csv_file', 'csv_file', [new Container('b',['Choisisser le fichier csv:'])
-                                                        ]), new Input('file','csv_file','csv_file','accept=".csv, text/csv" required')
-
+                                                        [new Input('csv_file', 'Choisisser le fichier csv:', 'file', '', '','accept=".csv, text/csv"')
                                                         ]
                                                 )]
                                         ),new Container('li',
                                                 [new Paragraph(
-                                                        [new Label('titre_class', 'titre_class', [new Container('b',['Nom de la class:'])
-                                                        ]), new Input('text','titre_class','titre_class','required')
-
+                                                        [new Input('titre_class', 'Nom de la class:', 'text', '', '','accept=".csv, text/csv"')
                                                         ]
                                                 )]
                                         ),new Container('li',
@@ -70,7 +66,7 @@ echo new Layout('Ajout de class',isset($loggedUser),[
                                                 [new Paragraph(
                                                         [new Select('speciality','speciality',[new Option('',['-- Choisissez la specialiter --']),...$option4])]
                                                 )]
-                                        ),new Button('submit','',['Finaliser et Importer'])]
+                                        ),new Button('submit','Finaliser et Importer','')]
                                 )]
                         ,"enctype=multipart/form-data")])
             ,
