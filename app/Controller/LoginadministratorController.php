@@ -19,7 +19,7 @@ class LoginadministratorController
             $request->setSession('user', ['id' => $user->id, 'email' => $user->mail, 'role' => 'teacher']);
             return Response::redirect('/');
         }
-        return $this->view->render('Loginadministrator', ['errors' => ['Nom d\'utilisateur ou mot de passe incorrect.'], 'name' => $name]);
+        return $this->view->render('Loginadministrator', ['errors' => ['Nom d\'utilisateur ou mot de passe incorrect.'], 'email' => $email]);
     }
     public function loginadministratorForm(): Response {
         return $this->view->render('Loginadministrator', array('errors' => [], 'formData' => []));

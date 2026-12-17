@@ -22,23 +22,19 @@ echo new Layout('Ajout de cours',isset($loggedUser),[
                                 [new Container('ul',
                                         [new Container('li',
                                                 [new Paragraph(
-                                                        [new Label('pdf_file', 'pdf_file', [new Container('b',['Étape 1 : Choisir le cours en PDF :'])
-                                                        ]), new Input('file','pdf_file','pdf_file','accept=".pdf, application/pdf" required')
-
+                                                        [new Input('pdf_file','Étape 1 : Choisir le cours en PDF :','file','','','accept=".pdf, application/pdf"')
                                                         ]
                                                 )]
                                         ),new Container('li',
                                                 [new Paragraph(
-                                                        [new Label('titre_cours', 'titre_cours', [new Container('b',['Étape 2 : Titre du cours :'])
-                                                        ]), new Input('text','titre_cours','titre_cours','required')
-
+                                                        [new Input('titre_cours','Étape 2 : Titre du cours :','text','','','accept=".pdf, application/pdf"'),
                                                         ]
                                                 )]
                                         ),new Container('li',
                                                 [new Paragraph(
                                                         [new Select('subject','subject',[...$option])]
                                                 )]
-                                        ),new Button('submit','',['Finaliser et Importer'])]
+                                        ),new Button('submit','Finaliser et Importer','')]
                                 )]
                         )],"multipart/form-data")
             ,]

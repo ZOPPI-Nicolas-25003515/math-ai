@@ -14,14 +14,12 @@ echo new Layout ('Login',isset($loggedUser),
             new Form('/loginstudent','post',[
                 new Container('ul',[
                     new Container('li',[
-                        new Label('name','name',['Nom d\'utilisateur']),
-                        new Input('name','name','name','required')
+                        new Input('name', 'Nom d\'utilisateur', 'name', '', '','')
                     ]),
                     new Container('li',[
-                        new Label('password','password',['Password']),
-                        new Input('password','password','password','required')
+                        new Input('password', 'mot de passe', 'password', '', '','')
                     ]),
-                    new Button('submit','',['Se connecter'])
+                    new Button('submit','Se connecter','')
                 ])
             ])
         ])

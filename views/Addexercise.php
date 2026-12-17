@@ -22,8 +22,7 @@ echo new Layout('Ajout d exercice', isset($loggedUser), [
                                 [new Container('ul',
                                         [new Container('li',
                                                 [new Paragraph(
-                                                        [new Label('pdf_file', 'pdf_file', [new Container('b', ['Choisiser l exercice en PDF :'])
-                                                        ]), new Input('file', 'pdf_file', 'pdf_file', 'accept=".pdf, application/pdf" required')
+                                                        [new Input('pdf_file', 'Choisiser l exercice en PDF :', 'file', '', '','accept=".pdf, application/pdf"'),
 
                                                         ]
                                                 )]
@@ -46,7 +45,7 @@ echo new Layout('Ajout d exercice', isset($loggedUser), [
                                                         ),new Option('moyen',['moyen']
                                                         ),new Option('dificile',['dificile'])])]
                                                 )]
-                                        ), new Button('submit', '', ['Ajouter'])]
+                                        ), new Button('submit', 'Ajouter', '')]
                                 )]
                         )], "multipart/form-data")
             ,])

@@ -18,31 +18,26 @@ echo new Layout ('Register not_affiliated',isset($loggedUser),[
                 new Form('/registernotaffiliated','post',[
                         new Container('ul',[
                                 new Container ('li',[
-                                                new Label('name','name',['Nom']),
-                                                new Input('text','name','name','required')
+                                        new Input('name', 'Nom', 'name', '', '','')
                                         ]
                                 ),
                                 new Container ('li',[
-                                                new Label('surname','surname',['Prenom']),
-                                                new Input('text','surname','surname','required')
+                                        new Input('surname', 'Prenom', 'surname', '', '','')
                                         ]
                                 ),
                                 new Container ('li',[
-                                                new Label('email','email',['E-mail']),
-                                                new Input('email','email','email','required')
+                                        new Input('email', 'E-mail', 'email', '', '','')
                                         ]
                                 ),
                                 new Container ('li',[
-                                                new Label('password','password',['Mot de passe']),
-                                                new Input('password','password','password','required')
+                                        new Input('password', 'Mot de passe', 'password', '', '','')
                                         ]
                                 ),
                                 new Container ('li',[
-                                                new Label('confirmation','confirmation',['Confirmation du mot de passe']),
-                                                new Input('password','confirmation','confirmation','required')
+                                        new Input('confirmation', 'Confirmation du mot de passe', 'password', '', '','')
                                         ]
                                 ),
-                                new Button('submit','',['S\'inscrire'])
+                                new Button('submit','S\'inscrire','')
                         ]),
 
 

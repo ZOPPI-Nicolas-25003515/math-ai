@@ -14,14 +14,12 @@ echo new Layout ('Login',isset($loggedUser),
                     new Form('/loginnotaffiliated','post',[
                     new Container('ul',[
                             new Container('li',[
-                                new Label('email','email',['E-mail']),
-                                    new Input('email','email','email','required')
+                                new Input('email', 'E-mail', 'email', '', '','')
                             ]),
                             new Container('li',[
-                                new Label('password','password',['Password']),
-                                    new Input('password','password','password','required')
+                                new Input('password', 'Password', 'password', '', '','')
                             ]),
-                            new Button('submit','',['Se connecter'])
+                            new Button('submit','Se connecter','')
                             ])
                     ])
             ])
