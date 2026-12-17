@@ -48,7 +48,7 @@ package app.Controller {
   GenericController --> UserRepository : utilise
 }
 
-package app.Assets {
+package app.Tags {
   abstract class Component {
     +{abstract} render(): string
     #e(string $text): string
@@ -92,15 +92,6 @@ package "core" {
   class Env << (F,orchid) final >> {
     {static} +load(string $path): void
     {static} +get(string $key, string $default = null): ?string
-  }
-  
-  class Controller << (F,orchid) final >>{
-   -$_urlSegments = []: array
-   -$_urlParamenters = []: array
-   -$_formData = []: array
-   
-   +__construct(string $S_url,array $A_postParams)
-   +execute(): mixed
   }
   
   class Response << (F,orchid) final >>{

@@ -1,0 +1,194 @@
+@startuml
+title MathAI — inscription puis suppression du compte
+
+autonumber
+hide footbox
+skinparam shadowing false
+skinparam sequence {
+    ArrowColor #34495E
+    LifeLineBorderColor #7F8C8D
+    LifeLineBackgroundColor #F8F9F9
+    ParticipantBorderColor #34495E
+    ParticipantBackgroundColor #EAF2F8
+    ActorBorderColor #34495E
+    ActorBackgroundColor #FCF3CF
+}
+
+actor Utilisateur
+participant Navigateur
+participant "public/index.php" as Front
+participant "App\Core\Router" as Router
+participant "App\Core\Request" as Request
+participant "RegisterController" as Register
+participant "SettingsController" as Settings
+participant "App\Core\View" as View
+participant "App\Core\Response" as Response
+participant "Session PHP\n$_SESSION" as Session
+participant "UserValidate" as Validate
+participant "UserRepository" as Repo
+participant "User" as User
+participant "PDO" as PDO
+database "Base de données\n(table users)" as Users
+
+note over Front,Users
+  À chaque requête, public/index.php charge .env, démarre la session,
+  ouvre la connexion PDO (et assure la présence de la table users),
+  construit le repository, puis crée la Request et distribue la route.
+end note
+
+== Afficher le formulaire d'inscription ==
+
+Utilisateur -> Navigateur : Ouvrir /register
+Navigateur -> Front : GET /register
+activate Front
+Front -> Request : fromGlobals()
+Front -> Router : dispatch(Request)
+activate Router
+Router -> Register : registerForm()
+activate Register
+Register -> View : render(Register, erreurs vides)
+View --> Register : Response 200 + formulaire
+Register --> Router : Response
+deactivate Register
+Router --> Front : Response
+deactivate Router
+Front -> Response : send()
+Response --> Navigateur : HTTP 200 + formulaire
+deactivate Front
+
+== Créer le compte ==
+
+Utilisateur -> Navigateur : Saisir e-mail, mot de passe,\nconfirmation et envoyer
+Navigateur -> Front : POST /register
+activate Front
+Front -> Request : fromGlobals()
+Front -> Router : dispatch(Request)
+activate Router
+Router -> Register : registerAction(Request)
+activate Register
+Register -> Request : Lire les champs POST
+Register -> Validate : Vérifier e-mail, longueur\n(minimum 12) et confirmation
+Validate --> Register : Résultat des validations
+
+alt Formulaire invalide
+    Register -> View : render(Register, erreurs et données saisies)
+    View --> Register : Response 200 + formulaire avec erreurs
+    Register --> Router : Response
+else Formulaire valide
+    Register -> Repo : emailExists(e-mail)
+    Repo -> PDO : SELECT id FROM users WHERE email = ?
+    PDO -> Users : Rechercher l'adresse
+    Users --> PDO : Résultat
+    PDO --> Repo : Adresse présente ou absente
+
+    alt Adresse déjà utilisée
+        Register -> View : render(Register, erreur de doublon)
+        View --> Register : Response 200 + formulaire avec erreur
+        Register --> Router : Response
+    else Adresse disponible
+        Register -> Repo : createUser(e-mail, mot de passe)
+        activate Repo
+        Repo -> Repo : password_hash(mot de passe)
+        Repo -> PDO : INSERT INTO users (email, password)
+        PDO -> Users : Insérer l'adresse et le hash
+        Users --> PDO : Identifiant créé
+        PDO --> Repo : lastInsertId()
+        Repo --> Register : User(id, e-mail, hash)
+        deactivate Repo
+        Register -> Request : setSession(id, e-mail, user)
+        Request -> Session : Écrire les données de session
+        Register --> Router : Response::redirect('/')
+    end
+end
+
+Router --> Front : Response
+deactivate Register
+deactivate Router
+Front -> Response : send()
+Response --> Navigateur : HTTP 200 (erreur)\nou 302 Location: /
+deactivate Front
+
+note over Navigateur,Session
+  Après l'inscription réussie, l'utilisateur est connecté :
+  la session contient id, email et user.
+end note
+
+== Afficher les paramètres du compte ==
+
+Utilisateur -> Navigateur : Ouvrir /settings
+Navigateur -> Front : GET /settings
+activate Front
+Front -> Request : fromGlobals() avec la session
+Front -> Router : dispatch(Request)
+activate Router
+Router -> Settings : settingsForm()
+activate Settings
+Settings -> View : render(Settings, erreurs vides)
+View --> Settings : Response 200\n(paramètres et formulaire de suppression)
+Settings --> Router : Response
+deactivate Settings
+Router --> Front : Response
+deactivate Router
+Front -> Response : send()
+Response --> Navigateur : HTTP 200 + paramètres du compte
+deactivate Front
+
+== Supprimer le compte ==
+
+Utilisateur -> Navigateur : Saisir le mot de passe de confirmation\net envoyer
+Navigateur -> Front : POST /settings
+activate Front
+Front -> Request : fromGlobals() avec la session
+Front -> Router : dispatch(Request)
+activate Router
+Router -> Settings : deleteAction(Request)
+activate Settings
+Settings -> Request : Lire l'e-mail depuis session.user\net le mot de passe depuis POST
+Request -> Session : Lire user.email
+Session --> Request : E-mail du compte
+Request --> Settings : E-mail et mot de passe
+Settings -> Repo : findByEmail(e-mail)
+activate Repo
+Repo -> PDO : SELECT id, email, password FROM users
+PDO -> Users : Rechercher l'utilisateur
+Users --> PDO : Compte et hash du mot de passe
+PDO --> Repo : Données du compte
+Repo --> Settings : User
+deactivate Repo
+Settings -> User : verifyPassword(mot de passe)
+User --> Settings : Résultat de vérification
+
+alt Mot de passe incorrect ou compte absent
+    Settings -> View : render(Settings, erreur « Mot de passe incorrect »)
+    View --> Settings : Response 200 + paramètres avec erreur
+    Settings --> Router : Response
+else Mot de passe correct
+    Settings -> Session : session_unset() puis session_destroy()
+    note right of Settings
+      Dans le code actuel, la session est détruite
+      avant la suppression en base.
+    end note
+    Settings -> Repo : deleteUser(e-mail, mot de passe)
+    activate Repo
+    Repo -> PDO : findByEmail() — nouvelle lecture du compte
+    PDO -> Users : SELECT utilisateur par e-mail
+    Users --> PDO : Compte et hash du mot de passe
+    PDO --> Repo : Données du compte
+    Repo -> User : verifyPassword(mot de passe)
+    User --> Repo : Mot de passe vérifié
+    Repo -> PDO : DELETE FROM users WHERE email = ?
+    PDO -> Users : Supprimer le compte
+    Users --> PDO : Suppression effectuée
+    Repo --> Settings : Compte supprimé
+    deactivate Repo
+    Settings --> Router : Response::redirect('/')
+end
+
+Router --> Front : Response
+deactivate Settings
+deactivate Router
+Front -> Response : send()
+Response --> Navigateur : HTTP 200 (erreur)\nou 302 Location: /
+deactivate Front
+
+@enduml
