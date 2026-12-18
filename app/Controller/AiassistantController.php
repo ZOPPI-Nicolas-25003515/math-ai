@@ -5,6 +5,11 @@ use App\Core\{View,Request,Response};
 use App\Service\OpenRouterService;
 
 class AiassistantController
+
+/**
+ * Contrôleur pour gérer les interactions avec l'assistant IA.
+ * Il fournit des méthodes pour afficher le formulaire de question et traiter les réponses de l'IA.
+ */
 {
     private View $view;
     public function __construct(View $view) {

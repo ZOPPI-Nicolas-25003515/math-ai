@@ -4,7 +4,10 @@ namespace App\Controller;
 
 use App\Model\UserRepository;
 use App\Core\{View,Response};
-
+/**
+ * Contrôleur pour gérer les interactions avec l'analyse IA.
+ * Il fournit des méthodes pour afficher le formulaire d'analyse.
+ */
 final class Aianalysis
 {
     private View $view;

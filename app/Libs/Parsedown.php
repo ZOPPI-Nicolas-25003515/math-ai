@@ -1,16 +1,15 @@
 <?php
 
+#Bibliothèque de conversion Markdown vers HTML intégrée dans le projet, elle est utilisée pour convertir le contenu des articles en HTML.
 #
-#
-# Parsedown
-# http://parsedown.org
+#Liens utiles de la bibliothèque :
+# - Documentation officielle : https://parsedown.org/
 #
 # (c) Emanuil Rusev
 # http://erusev.com
 #
 # For the full license information, view the LICENSE file that was distributed
 # with this source code.
-#
 #
 
 namespace App\Libs;
