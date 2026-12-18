@@ -1,9 +1,13 @@
 <?php
 namespace App\Controller;
-use App\Core\{Response};
+use App\Core\{Response, View};
 final class LogoutController
 {
-    public static function logoutAction(): Response
+    private View $view;
+    public function __construct(View $view) {
+        $this->view = $view;
+    }
+    public function logoutAction(): Response
     {
         if (ini_get('session.use_cookies')) {
             $params = session_get_cookie_params();

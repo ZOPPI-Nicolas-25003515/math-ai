@@ -1,5 +1,5 @@
 <?php
-use App\Tags\{Alert,Button,Form,Input,Layout,Label,Link,Hypertext,Paragraph,Title,Container};
+use App\View\{Alert,Button,Form,Input,Layout,Label,Link,Hypertext,Paragraph,Title,Container};
 
 /**
  * @var array $errors
@@ -11,21 +11,19 @@ echo new Layout ('Login',isset($loggedUser),
                 new Paragraph(
                         [new Alert ($errors)]),
             new Container ('span',[
-                    new Form('/login','post',[
+                    new Form('/loginteacher','post',[
                     new Container('ul',[
                             new Container('li',[
-                                new Label('email','email',['Adresse mail']),
-                                    new Input('email','email','email','required')
+                                new Input('email', 'Adresse mail', 'email', '', '','')
                             ],''),
                             new Container('li',[
-                                new Label('password','password',['Mot de passe']),
-                                    new Input('password','password','password','required'),
+                                new Input('password', 'Mot de passe', 'password', '', '',''),
                                 new Container('div',[
                                         new Hypertext('/forgottenpassword',['Mot de passe oublié ?'],'class=forgotpassword')],'class=rightPlaced')
                             ],'')
                             ],''),
                         new Container('li',[
-                            new Button('submit','class=postButton',['Se connecter'])
+                            new Button('submit','Se connecter','postButton')
                         ])
 
                     ])
