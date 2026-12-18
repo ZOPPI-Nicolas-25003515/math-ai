@@ -6,24 +6,30 @@ final class Title extends Component
     /**
      * @param int $size
      * @param array $children
-     * @param string $optional
+     * @param string $class
      */
     public function __construct(
-        private int $size, //h1,h2,h3...
+        private int $size,
         private readonly array $children,
-        private readonly string $optional = '') {
+        private readonly string $class = '') {
         if (0 >= $size || $size > 6) $this->size = 6;
     }
 
     public function render(): string
     {
-        $optional = $this->optional;
+        $class = $this->e($this->class);
         $size = $this->size;
         $par = $this->renderAll($this->children);
 
-        return
+        return ($class == '') ?
             <<<HTML
-            <h{$size} {$optional}>
+            <h{$size}>
+                {$par}
+            </h{$size}>
+            HTML
+            :
+            <<<HTML
+            <h{$size} class="{$class}">
                 {$par}
             </h{$size}>
             HTML;

@@ -6,7 +6,6 @@ use App\Core\{View,
     Router,
     Request};
 
-
 use App\Controller\{
     AddanswerexerciseController,
     AddclassController,

@@ -10,7 +10,7 @@ final class Form extends Component
         private readonly string $action,
         private readonly string $method = 'post',
         private readonly array $content = [],
-        private readonly string $optional = ''
+        private readonly string $class = ''
     ) {
     }
 
@@ -18,12 +18,19 @@ final class Form extends Component
     {
         $action = $this->e($this->action);
         $method = $this->e($this->method);
-        $optional = $this->optional;
+        $class = $this->e($this->class);
 
         $par = $this->renderAll($this->content);
-        return
+        return ($class == '') ?
             <<<HTML
-                <form action="{$action}" method="{$method}" {$optional}>
+                <form action="{$action}" method="{$method}">
+                    {$par}
+                </form>
+
+            HTML
+            :
+            <<<HTML
+                <form action="{$action}" method="{$method}" class = {$class}>
                     {$par}
                 </form>
             HTML

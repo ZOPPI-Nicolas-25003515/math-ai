@@ -3,25 +3,25 @@ namespace App\View;
 
 final class Strong extends Component
 {
-    /**
-     * @param array $content
-     * @param string $optional
-     */
     public function __construct(
-        private readonly array $content,
-        private readonly string $optional = ''
+        private readonly string $text,
+        private readonly string $class = ''
     ) {
     }
 
     public function render(): string
     {
 
-        $par = $this->renderAll($this->content);
-        $optional = $this->optional;
+        $text = $this->e($this->text);
+        $class = $this->e($this->class);
 
-        return
+        return ($class == '') ?
             <<<HTML
-                <strong {$optional}>{$par}</strong>
+                <strong>{$text}</strong>
+            HTML
+            :
+            <<<HTML
+                <strong class ="{$class}">{$text}</strong>
             HTML
             ;
     }

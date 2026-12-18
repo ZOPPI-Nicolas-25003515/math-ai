@@ -1,10 +1,10 @@
 async function afficherReponse(texte) {
     const element = document.getElementById("reponse");
 
-    // Insérer d'abord le contenu
-    element.textContent = texte;
+    await MathJax.typesetClear([element]);
 
-    // Puis demander à MathJax de le traiter
+    element.innerHTML = reponse;
+
     await MathJax.typesetPromise([element]);
 }
 

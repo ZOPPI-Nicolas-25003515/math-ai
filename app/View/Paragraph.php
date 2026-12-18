@@ -5,21 +5,27 @@ final class Paragraph extends Component
 {
     /**
      * @param array $children
-     * @param string $optional
+     * @param string $class
      */
     public function __construct(
         private readonly array  $children,
-        private readonly string $optional = '') {
+        private readonly string $class = '') {
     }
 
     public function render(): string
     {
-        $optional = $this->optional;
+        $class = $this->e($this->class);
         $par = $this->renderAll($this->children);
 
-        return
+        return ($class == '') ?
             <<<HTML
-            <p {$optional}>
+            <p>
+                {$par}
+            </p>
+            HTML
+            :
+            <<<HTML
+            <p class="{$class}">
                 {$par}
             </p>
             HTML;

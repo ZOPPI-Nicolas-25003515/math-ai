@@ -4,14 +4,14 @@ namespace App\View;
 /**
  * @param string $href
  * @param array $content
- * @param string $optional
+ * @param string $class
  */
 final class Hypertext extends Component
 {
     public function __construct(
         private readonly string $href,
         private readonly array $content,
-        private readonly string $optional = ''
+        private readonly string $class = ''
     ) {
     }
 
@@ -19,11 +19,15 @@ final class Hypertext extends Component
     {
         $href = $this->e($this->href);
         $par = $this->renderAll($this->content);
-        $optional = $this->optional;
+        $class = $this->e($this->class);
 
-        return
+        return ($class == '') ?
             <<<HTML
-                <a href="{$href}" {$optional}>{$par}</a>
+                <a href="{$href}">{$par}</a>
+            HTML
+            :
+            <<<HTML
+                <a href="{$href}" class="{$class}">{$par}</a>
             HTML
             ;
     }

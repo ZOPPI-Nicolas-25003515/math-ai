@@ -14,30 +14,30 @@ foreach ($subject as $subjec) {
     $option[] = new Option(htmlspecialchars($subjec['id']),[htmlspecialchars($subjec['subject_name'])] );
 }
 echo new Layout('Ajout de cours',isset($loggedUser),[
-                new Title (1,['Ajout de cours']),
-                new Paragraph(
-                        [new Alert ($errors)]),
-                new Container('span',
-                        [new Hypertext('/',['Retour']),new Form("/addclass" ,"POST" ,
-                                [new Container('ul',
-                                        [new Container('li',
-                                                [new Paragraph(
-                                                        [new Input('pdf_file','Étape 1 : Choisir le cours en PDF :','file','','','accept=".pdf, application/pdf"')
-                                                        ]
-                                                )]
-                                        ),new Container('li',
-                                                [new Paragraph(
-                                                        [new Input('titre_cours','Étape 2 : Titre du cours :','text','','','accept=".pdf, application/pdf"'),
-                                                        ]
-                                                )]
-                                        ),new Container('li',
-                                                [new Paragraph(
-                                                        [new Select('subject','subject',[...$option])]
-                                                )]
-                                        ),new Button('submit','Finaliser et Importer','')]
-                                )]
-                        )],"multipart/form-data")
-            ,]
+        new Title (1,['Ajout de cours']),
+        new Paragraph(
+            [new Alert ($errors)]),
+        new Container('span',
+            [new Hypertext('/',['Retour']),new Form("/addclass" ,"POST" ,
+                [new Container('ul',
+                    [new Container('li',
+                        [new Paragraph(
+                            [new Input('pdf_file','Étape 1 : Choisir le cours en PDF :','file','','','accept=".pdf, application/pdf"')
+                            ]
+                        )]
+                    ),new Container('li',
+                        [new Paragraph(
+                            [new Input('titre_cours','Étape 2 : Titre du cours :','text','','','accept=".pdf, application/pdf"'),
+                            ]
+                        )]
+                    ),new Container('li',
+                        [new Paragraph(
+                            [new Select('subject','subject',[...$option])]
+                        )]
+                    ),new Button('submit','Finaliser et Importer','')]
+                )]
+            )],"multipart/form-data")
+        ,]
 );
 
 /*

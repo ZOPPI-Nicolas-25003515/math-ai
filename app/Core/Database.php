@@ -10,10 +10,6 @@ use PDOException;
 final class Database {
     private static ?PDO $pdo = null;
     public static function connexion(): PDO{
-<<<<<<<< HEAD:app/Core/Database.php
-========
-        Env::load(__DIR__.'/../.env');
->>>>>>>> 4cc0963 (feat/MVC_Amelioration: Ecriture du code presque terminée, début des tests):core/Database.php
         try {
             // Construction du DSN (Data Source Name)
             $dsn = Env::get('DB_DRIVER') . ':dbname=' . Env::get('DB_NAME') . ';host=' . Env::get('DB_HOST') . ';charset=utf8mb4';
@@ -41,11 +37,7 @@ final class Database {
         }
 
     }
-<<<<<<<< HEAD:app/Core/Database.php
-}
-========
 }
 
 
 
->>>>>>>> 4cc0963 (feat/MVC_Amelioration: Ecriture du code presque terminée, début des tests):core/Database.php
