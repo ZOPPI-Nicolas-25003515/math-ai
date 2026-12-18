@@ -16,6 +16,7 @@ class LoginadministratorController
         $password = $request->post('password');
         $user = $this->repository->findAdministrator($email);
         if ($user !== null && $user->verifyPassword($password)) {
+            $this->repository->updateLogin($email);
             $request->setSession('user', ['id' => $user->id, 'email' => $user->mail, 'role' => 'teacher']);
             return Response::redirect('/');
         }

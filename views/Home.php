@@ -1,12 +1,13 @@
 <?php
 use App\View\{Alert,Button,Form,Input,Layout,Link,Hypertext,Paragraph,Title,Container};
-use App\Core\Request;
+use App\Core\{View,Request,Response};
 
 $options = [];
 /**
  * @param array $loggedUser
+ * @var array $users
  */
-if (isset($loggedUser['role']) == 'teacher') {
+if ($users['role'] === 'teacher') {
     $options[] =new Hypertext('/addclass',['ajouter cours']);
     $options[] =new Hypertext('/addexercise',['ajouter exercise']);
     $options[] =new Hypertext('/addclassroom',['ajouter class']);

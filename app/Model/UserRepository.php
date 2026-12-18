@@ -62,7 +62,25 @@ final class UserRepository {
         $username = $user->getUsername();
         $usersurname = $user->getUsersurname();
         $email = $user->getEmail();
-        return new User($id, $username, $usersurname);
+        return new User($id, $username, $usersurname, $email, $hashed_password);
+    }
+
+    public function updateLogin(string $email) {
+        $user = $this->findByEmail($email);
+        if ($user === null) {
+            throw new \InvalidArgumentException('Aucun utilisateur trouvé pour cette email.');
+        }
+        $stmt = $this->pdo->prepare('UPDATE Users SET last_conexion_date = CONVERT_TZ(UTC_TIMESTAMP(), "UTC", "Europe/Paris") WHERE mail = :mail');
+        $stmt->execute(['mail' => $email]);
+    }
+
+    public function updateLoginStudent(string $name) {
+        $user = $this->findStudent($name);
+        if ($user === null) {
+            throw new \InvalidArgumentException('Aucun utilisateur trouvé pour ce nom.');
+        }
+        $stmt = $this->pdo->prepare('UPDATE Users u JOIN Student s ON u.id = s.student_id SET last_conexion_date = CONVERT_TZ(UTC_TIMESTAMP(), "UTC", "Europe/Paris") WHERE student_name = :name');
+        $stmt->execute(['name' => $name]);
     }
 
     public function setResetToken(string $email,string $reset_token,string $expiry): bool {

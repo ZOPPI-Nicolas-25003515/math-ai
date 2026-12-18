@@ -14,6 +14,7 @@ final class LoginnotaffiliatedController
         $password = $request->post('password');
         $user = $this->repository->findByEmail($email);
         if ($user !== null && $user->verifyPassword($password)) {
+            $this->repository->updateLogin($email);
             $request->setSession('user', ['id' => $user->id, 'email' => $user->mail, 'role' => 'notaffiliated']);
             return Response::redirect('/');
         }

@@ -16,6 +16,7 @@ class LoginstudentController
         $password = $request->post('password');
         $user = $this->repository->findStudent($name);
         if ($user !== null && $user->verifyPassword($password)) {
+            $this->repository->updateLoginStudent($name);
             $request->setSession('user', ['id' => $user->id, 'email' => $user->mail, 'role' => 'student']);
             return Response::redirect('/');
         }

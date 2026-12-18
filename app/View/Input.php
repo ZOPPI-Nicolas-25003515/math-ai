@@ -30,7 +30,7 @@ final class Input extends Component
             :
             <<<HTML
                 <label for="{$name}"  class = "{$class}">{$label}</label><br>
-                <input type="{$type}" id="{$name}" name="{$name}" value="{$value}" required>
+                <input type="{$type}" id="{$name}" name="{$name}" value="{$value}" {$optional} required>
             HTML;
     }
 }

@@ -1,6 +1,6 @@
 <?php
 namespace App\Controller;
-use App\Core\{View,Response};
+use App\Core\{Request, View, Response};
 
 final class HomeController{
     private View $view;
@@ -8,8 +8,8 @@ final class HomeController{
     public function __construct(View $view){
         $this->view = $view;
     }
-    public function homeForm(): Response
+    public function homeForm(Request $request): Response
     {
-        return $this->view->render('Home');
+        return $this->view->render('Home',['users' => [$request->session('user')]]);
     }
 }

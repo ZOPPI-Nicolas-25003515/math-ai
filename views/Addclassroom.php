@@ -68,7 +68,7 @@ echo new Layout('Ajout de class',isset($loggedUser),[
                                                 )]
                                         ),new Button('submit','Finaliser et Importer','')]
                                 )]
-                        ,"enctype=multipart/form-data")])
+                        ,'',"enctype=multipart/form-data")])
             ,
         ]
 );
