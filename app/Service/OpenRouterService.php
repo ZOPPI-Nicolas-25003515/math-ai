@@ -6,6 +6,12 @@ use RuntimeException;
 
 class OpenRouterService
 
+/**
+ * Service pour interagir avec l'API OpenRouter.
+ * permet d'envoyer des questions à l'IA et de recevoir des réponses formatées,
+ * contient le contexte de la conversation et gère le formatage LaTeX.
+ */
+
 {
     public const MODELS = [
         'openai/gpt-4o-mini'                       => 'GPT-4o mini',
