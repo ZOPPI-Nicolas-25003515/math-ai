@@ -7,7 +7,7 @@ Projet de développement web réalisé dans le cadre du module R3.01. L’applic
   
 - **Equipe** : OLS Lucas, SEILLER William, SISE Aboubakar, ZOPPI Nicolas
 
-- [Le site](https://webserver-s301.alwaysdata.net/)
+- [Le site]([https://webserver-s301.alwaysdata.net/](https://mathai.alwaysdata.net/))
 
 ## Prérequis
 
