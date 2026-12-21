@@ -15,6 +15,12 @@ use function PHPUnit\Framework\isEmpty;
 
 final class Env
 {
+    /**
+     * Méthode principale de la classe. Lit les valeurs du fichier .env et les range chacunes dans un tableau
+     *
+     * @param string $path le chemin du fichier .env
+     * @return void
+     */
     public static function load(string $path): void
     {
         if (!is_file($path)) {
@@ -33,11 +39,14 @@ final class Env
         }
     }
 
-    /**
-     * Récupère la variable d'environnement demandée et les renvoie
-     * (renvoie null si aucune variable n'a été trouvée)
-     */
 
+    /**
+     * Récupère la variable d'environnement demandée et la renvoie
+     *
+     * @param string $key l'identifiant de la valeur demandée dans le tableau
+     * @param string|null $default une valeur par défaut si rien n'a été trouvée
+     * @return mixed|null Retourne une valeur par rapport au contenu qui était dans l'identifiant du tableau
+     */
     public static function get(string $key, ?string $default = null)
     {
         $value = $_ENV[$key] ?? getenv($key);

@@ -1,13 +1,24 @@
 <?php
 namespace App\Core;
 
-/*
- * Reçoit le corps du HTML de la vue et le header, affiche cette vue et renvoie vers la page du header
+/**
+ * Redirections vers les pages du projet
  */
-
 final class Response {
+
+    /**
+     * @var int le numéro du statut (par exemple 200 pour une redirection normale ou 404 si la page n'existe pas)
+     */
 private int $status;
+
+    /**
+     * @var string le corps HTML de la page vers lequel nous serons redirigés
+     */
 private string $body;
+
+    /**
+     * @var array header() contient tous les header que nous voulons envoyer dans la réponse, en majorité seulement pour les redirections
+     */
 private array $header = [];
 
 public function __construct(int $status, string $body,array $header = []) {
@@ -16,6 +27,10 @@ public function __construct(int $status, string $body,array $header = []) {
     $this->header = $header;
 }
 
+    /**
+     * @param string $path le chemin de la page vers laquelle nous sommes redirigés
+     * @return Response la construction de la réponse correspondante
+     */
 public static function redirect(string $path): Response {
     return new Response(302,'',['Location' => $path]);
 }
