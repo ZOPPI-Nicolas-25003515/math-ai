@@ -2,7 +2,7 @@
 namespace App\Controller;
 use App\Core\{View,Request,Response};
 use App\Model\UserRepository;
-use App\Model\UserValidate;
+use App\Model\UserInscriptionValidate;
 final class RegisterController {
     private View $view;
     public function __construct(private readonly UserRepository $repository,View $view) {
@@ -17,7 +17,7 @@ final class RegisterController {
             $password = $request->post('password') ?? '';
             $confirmation = $request->post('confirmation') ?? '';
 
-            $userValidate = new UserValidate($email,$password,$confirmation);
+            $userValidate = new UserInscriptionValidate($email,$password,$confirmation);
 
             $emailError = $userValidate->checkEmailValidity();
             $passwordError = $userValidate->checkPasswordLength();

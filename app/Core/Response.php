@@ -28,6 +28,8 @@ public function __construct(int $status, string $body,array $header = []) {
 }
 
     /**
+     * Créé une redirection avec le statut 302 et sans aucun corps vers la page correspondante.
+     *
      * @param string $path le chemin de la page vers laquelle nous sommes redirigés
      * @return Response la construction de la réponse correspondante
      */
@@ -35,6 +37,11 @@ public static function redirect(string $path): Response {
     return new Response(302,'',['Location' => $path]);
 }
 
+    /**
+     * Envoie la redirection : la totalité des header dans le tableau, le statut et le corps html
+     *
+     * @return void
+     */
 public function send(): void
 {
     http_response_code($this->status);

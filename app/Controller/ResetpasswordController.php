@@ -30,7 +30,7 @@ final class ResetpasswordController
         if (!empty($errorToken)) $errors[] = $errorToken;
 
         if (empty($errors)) {
-            $user = $this->repository->updateUser($reset_token, $password);
+            $user = $this->repository->updatePasswordUser($reset_token, $password);
             $request->session['id'] = $user->id;
             $request->session['email'] = $user->email;
             $request->setSession('user', ['id' => $user->id, 'email' => $user->email]);

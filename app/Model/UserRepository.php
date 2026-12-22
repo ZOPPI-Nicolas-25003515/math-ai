@@ -2,13 +2,26 @@
 namespace App\Model;
 use Nette\Utils\DateTime;
 use Core\Database;
+
+/**
+ * Représente une requête dans la base de données
+ */
 final class UserRepository {
+
+    /**
+     * Ce qui permet la connexion avec la base de données
+     */
     public \PDO $pdo;
     public function __construct(?\PDO $pdo = null) {
         $this->pdo =$pdo ?? Database::getPdo();
     }
 
-
+    /**
+     * Cherche l'utilisateur dans la base de données avec l'adresse mail
+     *
+     * @param string $email l'adresse-mail nous permettant de trouver le bon utilisateur
+     * @return User|null
+     */
     public function findByEmail(string $email): ?User{
         $stmt = $this->pdo->prepare('SELECT id,email,password FROM users WHERE email = :email');
         $stmt->execute(['email' => $email]);
@@ -17,12 +30,25 @@ final class UserRepository {
         else{return new User($user['id'], $user['email'], $user['password']);}
     }
 
+    /**
+     * Vérifie si l'adresse mail existe déjà dans la base de données
+     *
+     * @param string $email
+     * @return bool
+     */
     public function emailExists(string $email): bool {
         $stmt = $this->pdo->prepare('SELECT id FROM users WHERE email = :email');
         $stmt->execute(['email' => $email]);
         return $stmt->fetch() ? true : false;
     }
 
+    /**
+     * Créé un utilisateur
+     *
+     * @param string $email l'adresse mail de l'utilisateur
+     * @param string $password le mot de passe de l'utilisateur
+     * @return User l'utilisateur fraîchement créé
+     */
     public function createUser(string $email, string $password): User {
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
         $stmt = $this->pdo->prepare('INSERT INTO users (email, password) VALUES (:email, :password)');
@@ -32,6 +58,13 @@ final class UserRepository {
         return new User ($id, $email, $hashed_password);
     }
 
+    /**
+     * Supprime l'utilisateur correspondant à l'adresse mail et au mot de passe
+     *
+     * @param string $email l'adresse mail de l'utilisateur cible
+     * @param string $password le mot de passe rentré
+     * @return User
+     */
     public function deleteUser(string $email, string $password): User {
         $user = $this->findByEmail($email);
         if ($user === null) {
@@ -48,7 +81,14 @@ final class UserRepository {
         return $user;
     }
 
-    public function updateUser(string $reset_token, string $password): User {
+    /**
+     * Met à jour le mot de passe de l'utilisateur
+     *
+     * @param string $reset_token le jeton de réinitialisation permettant d'identifier l'utilisateur
+     * @param string $password le nouveau de mot de passe
+     * @return User l'utilisateur modifié
+     */
+    public function updatePasswordUser(string $reset_token, string $password): User {
         $user = $this->findByToken($reset_token);
         if ($user === null) {
             throw new \InvalidArgumentException('Aucun utilisateur trouvé pour ce token.');
@@ -61,11 +101,25 @@ final class UserRepository {
         return new User ($id, $email, $hashed_password);
     }
 
+    /**
+     * Ajoute le jeton de réinitialisation de mot de passe
+     *
+     * @param string $email l'adresse mail de l'utilisateur pour trouver l'utilisateur cible
+     * @param string $reset_token le jeton de réinitialisation
+     * @param string $expiry la date d'expiration du jeton
+     * @return bool
+     */
     public function setResetToken(string $email,string $reset_token,string $expiry): bool {
         $stmt = $this->pdo->prepare('UPDATE users SET reset_token = :token, reset_token_expiry = :expiry WHERE email = :email');
         return $stmt->execute(['token' => $reset_token, 'expiry' => $expiry,'email' => $email]);
     }
 
+    /**
+     * Cherche l'utilisateur dans la base de données avec le jeton de réinitialisation
+     *
+     * @param string $reset_token le jeton de réinitialisation du mot de passe
+     * @return User|null l'utilisateur trouvé, ou rien
+     */
     public function findByToken(string $reset_token): ?User {
         $stmt = $this->pdo->prepare('SELECT * FROM users WHERE reset_token = :token');
         $stmt->execute(['token' => $reset_token]);
@@ -74,6 +128,13 @@ final class UserRepository {
         else return new User($user['id'], $user['email'], $user['password']);
     }
 
+    /**
+     *  Regarde si le mot de passe entré n'est pas le même que le précédent
+     *
+     * @param string $reset_token le jetoh de réinitialisation permettant de sélectionner le bon utilisateur
+     * @param string $password le mot de passe à vérifier
+     * @return string|null
+     */
     public function verifyPasswordUsability(string $reset_token,string $password): ?string {
         $stmt = $this->pdo->prepare('SELECT password FROM users WHERE reset_token = :reset_token');
         $stmt->execute(['reset_token' => $reset_token]);
@@ -83,6 +144,12 @@ final class UserRepository {
         else return null;
     }
 
+    /**
+     * Vérifie la validité du jeton
+     *
+     * @param string $reset_token le jeton du réinitialisation
+     * @return string|null
+     */
     public function verifyToken(string $reset_token): ?string {
         if ($reset_token == null) return 'Il n\'existe aucun token.';
         $timezoneParis = new \DateTimeZone('Europe/Paris');

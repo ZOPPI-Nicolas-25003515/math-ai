@@ -1,5 +1,9 @@
 <?php
 namespace App\Model;
+
+/**
+ * Représente un utilisateur dans le site
+ */
 final class User {
 public function __construct(
     public readonly int $id,
@@ -7,14 +11,26 @@ public function __construct(
     public readonly string $passwordHash
 ) {}
 
+    /**
+     * Vérifie la validité du mot de passe
+     *
+     * @param string $password le mot de passe que la méthode doit vérifier
+     * @return bool
+     */
     public function verifyPassword(string $password): bool {
     return password_verify($password, $this->passwordHash);
     }
 
+    /**
+     * @return int récupère l'ID de l'utilisateur
+     */
     public function getId(): int {
     return $this->id;
     }
 
+    /**
+     * @return string récupère l'e-mail de l'utilisateur
+     */
     public function getEmail(): string {
     return $this->email;
     }
