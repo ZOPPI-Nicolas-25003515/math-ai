@@ -8,6 +8,10 @@ use PHPMailer\PHPMailer\SMTP;
  * Représente une requête d'envoi de mail sur le site
  */
 final class UserMail {
+
+    /**
+     * @param string $email l'adresse e-mail ou va être envoyé le mail
+     */
     public function __construct(private string $email) {}
 
     /**

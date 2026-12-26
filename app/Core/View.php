@@ -14,6 +14,11 @@ final class View
     public string $directory;
 
     public array $share;
+
+    /**
+     * @param string $directory
+     * @param array $share
+     */
     public function __construct(string $directory, array $share) {
         $this->directory = $directory;
         $this->share = $share;

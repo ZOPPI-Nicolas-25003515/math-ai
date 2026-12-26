@@ -21,6 +21,11 @@ private string $body;
      */
 private array $header = [];
 
+    /**
+     * @param int $status
+     * @param string $body
+     * @param array $header
+     */
 public function __construct(int $status, string $body,array $header = []) {
     $this->status = $status;
     $this->body = $body;

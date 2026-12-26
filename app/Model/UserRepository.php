@@ -4,7 +4,7 @@ use Nette\Utils\DateTime;
 use Core\Database;
 
 /**
- * Représente une requête dans la base de données
+ * Classe permettant le lien entre une base de données pour faire des requêtes dans cette dernière
  */
 final class UserRepository {
 
@@ -12,6 +12,10 @@ final class UserRepository {
      * Ce qui permet la connexion avec la base de données
      */
     public \PDO $pdo;
+
+    /**
+     * @param \PDO|null $pdo
+     */
     public function __construct(?\PDO $pdo = null) {
         $this->pdo =$pdo ?? Database::getPdo();
     }
@@ -131,7 +135,7 @@ final class UserRepository {
     /**
      *  Regarde si le mot de passe entré n'est pas le même que le précédent
      *
-     * @param string $reset_token le jetoh de réinitialisation permettant de sélectionner le bon utilisateur
+     * @param string $reset_token le jeton de réinitialisation permettant de sélectionner le bon utilisateur
      * @param string $password le mot de passe à vérifier
      * @return string|null
      */
@@ -147,7 +151,7 @@ final class UserRepository {
     /**
      * Vérifie la validité du jeton
      *
-     * @param string $reset_token le jeton du réinitialisation
+     * @param string $reset_token le jeton de réinitialisation du mot de passe
      * @return string|null
      */
     public function verifyToken(string $reset_token): ?string {

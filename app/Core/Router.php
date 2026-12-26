@@ -20,6 +20,12 @@ final class Router {
      * @var View permet l'affichage du html de la page correspondante
      */
     public View $view;
+
+    /**
+     * @param array $routes
+     * @param View $view
+     * @param array $craft
+     */
     public function __construct(array $routes, View $view,array $craft = []) {
         $this->routes = $routes;
         $this->view = $view;

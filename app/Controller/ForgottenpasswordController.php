@@ -3,16 +3,33 @@ namespace App\Controller;
 use App\Core\{View,Request,Response};
 use App\Model\UserRepository;
 use App\Model\UserMail;
+
+/**
+ * Contrôleur gérant la page pour demander la réinitialisation de son mot de passe
+ */
 final class ForgottenpasswordController
 {
     private View $view;
+
+    /**
+     * @param UserRepository $repository L'objet permettant des requêtes dans la base de données
+     * @param View $view La vue de la page
+     */
     public function __construct(private readonly UserRepository $repository, View $view) {
         $this->view = $view;
     }
+
+    /**
+     * La page en cas d'action à l'intérieur, elle récupère l'adresse mail de l'utilisateur et envoie un mail de réinitialisation à cette dernière adresse
+     *
+     * @param Request $request Permet d'utiliser les superglobales stockées à l'intérieur
+     * @return Response la réponse de la page affichant le corps html et d'éventuelles variables nécessaires pour faire fonctionner la page
+     * @throws \DateMalformedStringException pour gérer la date d'expiration du jeton de réinitialisation
+     * @throws \Random\RandomException
+     */
     public function forgottenpasswordAction(Request $request): Response
     {
         $message = '';
-        global $pdo;
         if (!empty($request->post('email'))) {
             $email = filter_var(trim($request->post('email')), FILTER_VALIDATE_EMAIL);
             if (!$this->repository->emailExists($email)) {
@@ -34,6 +51,12 @@ final class ForgottenpasswordController
         }
         return $this->view->render('Forgottenpassword', ['message' => $message, 'formData' => $request->post]);
     }
+
+    /**
+     * La page sans aucune action, demande seulement l'affichage de la page.
+     *
+     * @return Response La réponse envoyée par la page pour afficher le corps html correspondant
+     */
     public function forgottenpasswordForm(): Response
     {
         return $this->view->render('Forgottenpassword', ['message' => '', 'formData' => []]);

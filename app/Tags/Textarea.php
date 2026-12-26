@@ -1,6 +1,9 @@
 <?php
 namespace App\Tags;
 
+/**
+ * Défini une grande zone d'entrée de texte
+ */
 final class Textarea extends Component
 {
     public function __construct(
@@ -14,6 +17,9 @@ final class Textarea extends Component
     ) {
     }
 
+    /**
+     * @return string Affiche la zone de texte
+     */
     public function render(): string
     {
         $id = $this->e($this->id);

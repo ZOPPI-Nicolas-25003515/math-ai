@@ -6,6 +6,11 @@ namespace App\Model;
  */
 final class UserInscriptionValidate {
 
+    /**
+     * @param string $email l'e-mail entré dans le formulaire
+     * @param string $password le mot de passe dans le formulaire
+     * @param string $confirmation le mot de passe dans le champ "confirmation du mot de passe" du formulaire
+     */
     public function __construct(public readonly string $email, public readonly string $password, public readonly string $confirmation) {}
 
     /**
