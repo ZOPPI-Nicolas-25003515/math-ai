@@ -4,13 +4,27 @@ use App\Core\{View,Request,Response};
 use App\Model\UserRepository;
 use App\Model\UserValidate;
 
+/**
+ * Contrôleur gérant la réinitialisation du mot de passe utilisateur
+ */
 final class ResetpasswordController
 {
     private View $view;
+
+    /**
+     * @param UserRepository $repository L'objet permettant des requêtes dans la base de données
+     * @param View $view La vue de la page
+     */
     public function __construct(private readonly UserRepository $repository,View $view) {
         $this->view = $view;
     }
 
+    /**
+     * La page en cas d'action à l'intérieur, récupère le mot de passe et sa validation et si ils sont identiques et sont conformes (ici, ce sera si la taille est suffisante et qu'il est différent du précédent), met à jour le mot de passe et connecte l'utilisateur.
+     *
+     * @param Request $request Permet d'utiliser les superglobales stockées à l'intérieur
+     * @return Response la réponse de la page affichant le corps html et d'éventuelles variables nécessaires pour faire fonctionner la page
+     */
     public function resetpasswordAction(Request $request): Response
     {
         $errors = [];
@@ -30,7 +44,7 @@ final class ResetpasswordController
         if (!empty($errorToken)) $errors[] = $errorToken;
 
         if (empty($errors)) {
-            $user = $this->repository->updateUser($reset_token, $password);
+            $user = $this->repository->updatePasswordUser($reset_token, $password);
             $request->session['id'] = $user->id;
             $request->session['email'] = $user->email;
             $request->setSession('user', ['id' => $user->id, 'email' => $user->email]);
@@ -39,6 +53,11 @@ final class ResetpasswordController
         return $this->view->render('Resetpassword', array('errors' => $errors,'token' => $reset_token, 'formData' => $request->post));
     }
 
+    /**
+     * La page sans aucune action, demande seulement l'affichage de la page.
+     *
+     * @return Response La réponse envoyée par la page pour afficher le corps html correspondant
+     */
     public function resetpasswordForm(Request $request): Response
     {
         $reset_token = rtrim($request->get('token') ?? '', '"');

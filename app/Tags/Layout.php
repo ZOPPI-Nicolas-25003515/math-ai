@@ -1,18 +1,26 @@
 <?php
 namespace App\Tags;
 use App\Model\User;
+
+/**
+ * Construit chaque page du site avec le header, le body (qui contient le html de la page ou nous sommes actuellement sur le site) et le footer
+ *
+ */
 final class Layout extends Component
 {
-    /**
-     * @param string $title
-     * @param bool $isLogged
-     * @param array $content
-     * */
 
+    /**
+     * @param string $title le titre de la page actuelle
+     * @param bool $isLogged si l'utilisateur est connecté pour savoir quoi afficher
+     * @param array $content le contenu de la page actuelle
+     */
     public function __construct(
             private readonly string $title, private readonly bool $isLogged, private readonly array $content) {
     }
 
+    /**
+     * @return string Affiche le layout
+     */
     public function render(): string
     {
         $title = $this->e($this->title);
@@ -29,12 +37,6 @@ final class Layout extends Component
                         new Container('li',[
                             new Hypertext('/register', ['Inscription'])])
                     ],'')],'')]
-                /*
-                new Hypertext('/', ['MathAI']),
-                new Hypertext('/aiassistant', ['Assistant IA']),
-                new Hypertext('/login', ['Connexion']),
-                new Hypertext('/register', ['Inscription'])]
-                */
                 :
                 [new Container('div',[
                     new Container('ul',[
@@ -46,11 +48,7 @@ final class Layout extends Component
                         new Container('li',[
                             new Hypertext('/settings', ['Paramètres'])])
                 ])],'')]);
-            /*
-                [new Hypertext('/', ['MathAI']),
-                new Hypertext('/aiassistant', ['Assistant IA']),
-                new Hypertext('/settings', ['Paramètres'])]);
-*/
+
         $footer = $this->renderAll([new Container('footer',
                 [new Container('ul',[
                         new Container('li',[new Hypertext('/',['Accueil'])]),

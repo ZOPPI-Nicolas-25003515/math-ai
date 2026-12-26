@@ -1,15 +1,22 @@
 <?php
-
-/*
- * Permet la connexion à la base de données avec les identifiants récupérés depuis la classe Env
- */
-
 namespace App\Core;
 use PDO;
 use PDOException;
+/**
+ * Permet la connexion à la base de données avec les identifiants récupérés depuis le fichier .env
+ */
 final class Database {
+    /**
+     * @var PDO|null Représente la connexion à la base de données, initialisée nulle
+     */
     private static ?PDO $pdo = null;
-    public static function connexion(string $root): PDO{
+
+    /**
+     * Etablis la connexion avec la base de données
+     *
+     * @return PDO représentant la connexion avec la base de données
+     */
+    public static function connect(): PDO{
         try {
             // Construction du DSN (Data Source Name)
             $dsn = Env::get('DB_DRIVER') . ':dbname=' . Env::get('DB_NAME') . ';host=' . Env::get('DB_HOST') . ';charset=utf8mb4';
@@ -23,7 +30,6 @@ final class Database {
 
             // Création de la connexion PDO
             self::$pdo = new PDO($dsn,Env::get('DB_USERNAME'),Env::get('DB_PASSWORD'),$options);
-            // Création de la table users
             self::$pdo->exec('CREATE TABLE IF NOT EXISTS users (
         id INT NOT NULL AUTO_INCREMENT,
         email VARCHAR(100) NOT NULL UNIQUE,
