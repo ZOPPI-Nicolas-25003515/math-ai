@@ -46,10 +46,10 @@ package app.Controller {
     +geniricForm(): void
     +genericAction(): void
   }
-  GenericController <|-- UserRepository : utilise
+  GenericController --> UserRepository : utilise
 }
 
-package app.Assets {
+package app.Tags {
   abstract class Component {
     +{abstract} render(): string
     #e(string $text): string
@@ -68,7 +68,7 @@ package app.Services {
   class OpenRouterService{
     +ask(string $question): string
   }
-  GenericController -- OpenRouterService : utilise
+  GenericController --> OpenRouterService : utilise
 }
 
 @enduml
