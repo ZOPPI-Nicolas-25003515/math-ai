@@ -29,7 +29,7 @@ $env_path = $root. '/.env';
 Env::load($env_path);
 session_start();
 
-$repository = new UserRepository(Database::connexion($root));
+$repository = new UserRepository(Database::connect());
 
 $view = new View($root . '/views', ['loggedUser' => $_SESSION['user'] ?? null]);
 

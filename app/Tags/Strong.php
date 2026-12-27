@@ -1,6 +1,9 @@
 <?php
 namespace App\Tags;
 
+/**
+ * Met le contenu en gras
+ */
 final class Strong extends Component
 {
     /**
@@ -13,6 +16,9 @@ final class Strong extends Component
     ) {
     }
 
+    /**
+     * @return string Affiche le contenu en gras
+     */
     public function render(): string
     {
 

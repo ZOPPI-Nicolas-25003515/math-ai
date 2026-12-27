@@ -4,11 +4,21 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 use PHPMailer\PHPMailer\SMTP;
 
+/**
+ * Représente une requête d'envoi de mail sur le site
+ */
 final class UserMail {
+
+    /**
+     * @param string $email l'adresse e-mail ou va être envoyé le mail
+     */
     public function __construct(private string $email) {}
 
     /**
-     * @param array<string, mixed> $content
+     * Méthode principale. Envoie le mail à l'adresse demandée et doit récupérer les informations dans $_ENV
+     *
+     * @param array $content Le contenu du mail : contient le destinataire, le sujet, le corps...
+     * @return bool|string "true" si le mail a pu être renvoyé, une exception si il y a eu un problème dans l'envoi
      */
     public function sendMail(array $content): bool|string
     {
@@ -39,7 +49,11 @@ final class UserMail {
     }
 
     /**
-     * @return array<string, mixed>
+     * Créé le message de réinitialisation du mot de passe et range tout dans une liste
+     *
+     * @param string $email l'e-mail de l'utilisateur
+     * @param string $resetLink le lien de réinitialisation du mot de passe
+     * @return string[]
      */
     public function createResetPasswordMessage(string $email, string $resetLink): array
     {

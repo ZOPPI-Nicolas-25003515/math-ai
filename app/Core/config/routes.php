@@ -1,5 +1,9 @@
 <?php
 
+/**
+ * Contient l'entièreté des pages du site, la méthode d'envoi (GET/POST) et la méthode su contrôleur correspondant à cette dernière
+ */
+
 use App\Controller\{HomeController,
     LoginController,
     RegisterController,

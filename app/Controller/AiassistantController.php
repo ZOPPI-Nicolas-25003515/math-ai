@@ -8,13 +8,20 @@ class AiassistantController
 
 /**
  * Contrôleur pour gérer les interactions avec l'assistant IA.
- * Il fournit des méthodes pour afficher le formulaire de question et traiter les réponses de l'IA.
  */
 {
     private View $view;
+
+    /**
+     * @param View $view la vue de la page
+     */
     public function __construct(View $view) {
         $this->view = $view;
     }
+
+    /**
+     * @return Response
+     */
     public function aiassistantForm(): Response
     {
         return $this->view->render('Aiassistant', array( 'answer' => '',
@@ -26,6 +33,10 @@ class AiassistantController
         );
     }
 
+    /**
+     * @param Request $request
+     * @return Response
+     */
     public function aiassistantAction(Request $request): Response
     {
         $answer = '';

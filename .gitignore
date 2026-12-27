@@ -3,4 +3,6 @@
 .env
 *.log
 *.cache
+*.phpdoc
+.phpdoc
 vendor/

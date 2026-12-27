@@ -1,6 +1,9 @@
 <?php
 namespace App\Tags;
 
+/**
+ * Créé un titre ayant une taille allant de 1 (le plus grand) à 6 (le plus petit)
+ */
 final class Title extends Component
 {
     /**
@@ -15,6 +18,9 @@ final class Title extends Component
         if (0 >= $size || $size > 6) $this->size = 6;
     }
 
+    /**
+     * @return string Affiche le titre
+     */
     public function render(): string
     {
         $optional = $this->optional;
