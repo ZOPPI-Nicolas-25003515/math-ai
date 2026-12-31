@@ -4,17 +4,23 @@ namespace App\Model;
 /**
  * Représente un utilisateur dans le site
  */
-final class User {
+class User {
 
     /**
      * @param int $id l'identifiant associé à l'utilisateur
+     * @param string $name le prénom de l'utilisateur
+     * @param string $surname le nom de l'utilisateur
+     * @param string $username le nom d'utilisateur
      * @param string $email l'e-mail assccié à l'utilisateur
      * @param string $passwordHash le mot de passe haché associé à l'utilisateur
      */
 public function __construct(
-    public readonly int $id,
-    public readonly string $email,
-    public readonly string $passwordHash
+    public int    $id,
+    public string $name,
+    public string $surname,
+    public string $username,
+    public string $email,
+    public string $passwordHash
 ) {}
 
     /**

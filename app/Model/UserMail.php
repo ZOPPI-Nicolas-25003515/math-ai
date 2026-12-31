@@ -62,7 +62,6 @@ final class UserMail {
         $message .= "Pour réinitialiser votre mot de passe, cliquez sur ce lien :<br><br>";
         $message .= '<a href="' . $resetLink . '">Réinitialiser mon mot de passe</a><br><br>';
         $message .= "Ce lien expirera dans 15 minutes.\n";
-
         return [
             'subject' => $subject,
             'message' => $message,

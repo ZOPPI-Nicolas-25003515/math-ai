@@ -1,7 +1,9 @@
 <?php
 namespace App\Controller;
+use PDO;
 use App\Core\{View,Request,Response};
 use App\Model\UserRepository;
+use App\Model\UserLoginValidate;
 
 /**
  * Contrôleur gérant la connexion utilisateur sur le site
@@ -10,12 +12,14 @@ final class LoginController
 {
     private View $view;
 
+    private UserRepository $repository;
     /**
-     * @param UserRepository $repository L'objet permettant des requêtes dans la base de données
+     * @param PDO $pdo Représente la connection entre la base de données et le site, pour faire fonctionner les requêtes dans la base
      * @param View $view La vue de la page
      */
-    public function __construct(private readonly UserRepository $repository, View $view) {
+    public function __construct(private PDO $pdo,View $view) {
         $this->view = $view;
+        $this->repository = new UserRepository($pdo);
     }
 
     /**
@@ -26,14 +30,18 @@ final class LoginController
      */
     public function loginAction(Request $request): Response
     {
-        $email = $request->post('email');
+        $userId = $request->post('id');
         $password = $request->post('password');
-        $user = $this->repository->findByEmail($email);
+
+
+        $userValidate = new UserLoginValidate($userId);
+
+        $user = $userValidate->isEmail() ? $this->repository->findByEmail($userId) : $this->repository->findByUsername($userId);
         if ($user !== null && $user->verifyPassword($password)) {
-            $request->setSession('user', ['id' => $user->id, 'email' => $user->email]);
+            $request->setSession('user', ['id' => $user->id, 'email' => $user->email, 'username' => $user->username]);
             return Response::redirect('/');
         }
-        return $this->view->render('Login', ['errors' => ['Email ou mot de passe incorrect.'], 'email' => $email]);
+        return $this->view->render('Login', ['errors' => ['Email ou mot de passe incorrect.']]);
     }
 
     /**

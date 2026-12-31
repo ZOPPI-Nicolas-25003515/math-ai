@@ -1,5 +1,6 @@
 <?php
 namespace App\Controller;
+use PDO;
 use App\Core\{View,Request,Response};
 use App\Model\UserRepository;
 use App\Model\UserValidate;
@@ -11,12 +12,14 @@ final class ResetpasswordController
 {
     private View $view;
 
+    private UserRepository $repository;
     /**
-     * @param UserRepository $repository L'objet permettant des requêtes dans la base de données
+     * @param PDO $pdo Représente la connection entre la base de données et le site, pour faire fonctionner les requêtes dans la base
      * @param View $view La vue de la page
      */
-    public function __construct(private readonly UserRepository $repository,View $view) {
+    public function __construct(private PDO $pdo,View $view) {
         $this->view = $view;
+        $this->repository = new UserRepository($pdo);
     }
 
     /**
@@ -31,7 +34,7 @@ final class ResetpasswordController
         $password = $request->post('password') ?? '';
         $confirmation = $request->post('confirmation') ?? '';
         $reset_token = $request->post('token') ?? '';
-        $userReset = new UserValidate('', $password, $confirmation);
+        $userReset = new UserValidate($password, $confirmation);
 
         $errLength = $userReset->checkPasswordLength();
         $errConf = $userReset->passwordConfirmation();

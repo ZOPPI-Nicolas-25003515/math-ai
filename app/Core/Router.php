@@ -36,7 +36,7 @@ final class Router {
      * Identifie la requête et cherche le contrôleur correspondant à cette dernière, si aucune ne correspond, une réponse de type 404 sera envoyée.
      *
      * @param Request $request la requête demandée
-     * @return Response la réponse du contrôleur correspondante à la requête
+     * @return Response la réponse du contrôleur correspondant à la requête
      */
     public function dispatch(Request $request): Response
     {

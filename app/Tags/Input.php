@@ -32,7 +32,7 @@ final class Input extends Component
 
         return
             <<<HTML
-                <input type="{$type}" id="{$id}" name="{$name}" {$optional} required>
+                <input type="{$type}" id="{$id}" name="{$name}" {$optional}>
             HTML;
     }
 }

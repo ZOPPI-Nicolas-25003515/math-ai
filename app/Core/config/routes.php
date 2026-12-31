@@ -14,8 +14,10 @@ use App\Controller\{HomeController,
     SitemapController,
     AiassistantController,
     SettingsController,
-    Profileresetpassword,
-    LogoutController};
+    ProfileresetpasswordController,
+    LogoutController,
+    TeacherregisterController,
+    StudentregisterController};
 
 return [
     ['GET', '/', [HomeController::class, 'homeForm']],
@@ -24,6 +26,10 @@ return [
     ['POST', '/login', [LoginController::class, 'loginAction']],
     ['GET', '/register', [RegisterController::class, 'registerForm']],
     ['POST', '/register', [RegisterController::class, 'registerAction']],
+    ['GET', '/studentregister', [StudentregisterController::class, 'studentregisterForm']],
+    ['POST', '/studentregister', [StudentregisterController::class, 'studentregisterAction']],
+    ['GET', '/teacherregister', [TeacherregisterController::class, 'teacherregisterForm']],
+    ['POST', '/teacherregister', [TeacherregisterController::class, 'teacherregisterAction']],
     ['GET', '/logout', [LogoutController::class, 'logoutAction']],
     ['GET', '/forgottenpassword', [ForgottenpasswordController::class, 'forgottenpasswordForm']],
     ['POST', '/forgottenpassword', [ForgottenpasswordController::class, 'forgottenpasswordAction']],
@@ -36,5 +42,5 @@ return [
     ['POST', '/aiassistant', [AiassistantController::class, 'aiassistantAction']],
     ['GET', '/settings', [SettingsController::class, 'settingsForm']],
     ['POST', '/settings', [SettingsController::class, 'deleteAction']],
-    ['GET', '/profileresetpassword', [Profileresetpassword::class, 'profileresetpasswordAction']],
+    ['GET', '/profileresetpassword', [ProfileresetpasswordController::class, 'profileresetpasswordAction']],
 ];

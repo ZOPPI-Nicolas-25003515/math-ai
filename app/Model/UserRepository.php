@@ -4,9 +4,9 @@ use Nette\Utils\DateTime;
 use Core\Database;
 
 /**
- * Classe permettant le lien entre une base de données pour faire des requêtes dans cette dernière
+ * Classe permettant le lien entre une base de données pour faire des requêtes utilisateur dans cette dernière
  */
-final class UserRepository {
+class UserRepository {
 
     /**
      * Ce qui permet la connexion avec la base de données
@@ -27,11 +27,29 @@ final class UserRepository {
      * @return User|null
      */
     public function findByEmail(string $email): ?User{
-        $stmt = $this->pdo->prepare('SELECT id,email,password FROM users WHERE email = :email');
+        $stmt = $this->pdo->prepare('SELECT id,name,surname,username,email,password FROM User WHERE email = :email');
         $stmt->execute(['email' => $email]);
         $user = $stmt->fetch(\PDO::FETCH_ASSOC);
         if (!$user){return null;}
-        else{return new User($user['id'], $user['email'], $user['password']);}
+        else {
+            return new User($user['id'],$user['name'],$user['surname'],$user['username'], $user['email'], $user['password']);
+        }
+    }
+
+    /**
+     * Cherche l'utilisateur dans la base de données avec le nom d'utilisateur
+     *
+     * @param string $username le nom d'utilisateur nous permettant de trouver le bon utilisateur
+     * @return User|null
+     */
+    public function findByUsername(string $username): ?User{
+        $stmt = $this->pdo->prepare('SELECT id,name,surname,username,email,password FROM User WHERE username = :username');
+        $stmt->execute(['username' => $username]);
+        $user = $stmt->fetch(\PDO::FETCH_ASSOC);
+        if (!$user){return null;}
+        else{
+            return new User($user['id'],$user['name'],$user['surname'],$user['username'], $user['email'], $user['password']);
+        }
     }
 
     /**
@@ -41,25 +59,41 @@ final class UserRepository {
      * @return bool
      */
     public function emailExists(string $email): bool {
-        $stmt = $this->pdo->prepare('SELECT id FROM users WHERE email = :email');
+        $stmt = $this->pdo->prepare('SELECT id FROM User WHERE email = :email');
         $stmt->execute(['email' => $email]);
         return $stmt->fetch() ? true : false;
     }
 
     /**
+     * Vérifie si le nom d'utilisateur existe déjà dans la base de données
+     *
+     * @param string $username
+     * @return bool
+     */
+    public function usernameExists(string $username): bool {
+        $stmt = $this->pdo->prepare('SELECT id FROM User WHERE username = :username');
+        $stmt->execute(['username' => $username]);
+        return (bool)$stmt->fetch();
+    }
+
+    /**
      * Créé un utilisateur
      *
+     * @param string $name le prénom de l'utilisateur
+     * @param string $surname le nom de l'utilisateur
+     * @param string $username le nom d'utilisateur associé
      * @param string $email l'adresse mail de l'utilisateur
      * @param string $password le mot de passe de l'utilisateur
      * @return User l'utilisateur fraîchement créé
      */
-    public function createUser(string $email, string $password): User {
+
+    public function createUser(string $name, string $surname, string $username, string $email, string $password): User {
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-        $stmt = $this->pdo->prepare('INSERT INTO users (email, password) VALUES (:email, :password)');
-        $stmt->execute(['email' => $email, 'password' => $hashed_password]);
+        $stmt = $this->pdo->prepare('INSERT INTO User (name,surname,username,email, password) VALUES (:name, :surname, :username, :email, :password)');
+        $stmt->execute(['name' => $name, 'surname' => $surname, 'username' => $username, 'email' => $email, 'password' => $hashed_password]);
         $id = $this->pdo->lastInsertId();
-        $id = (int) $id;
-        return new User ($id, $email, $hashed_password);
+        $id = (int)$id;
+        return new User ($id,$name,$surname,$username, $email, $hashed_password);
     }
 
     /**
@@ -79,7 +113,7 @@ final class UserRepository {
             throw new \InvalidArgumentException('Le mot de passe est incorrect.');
         }
 
-        $stmt = $this->pdo->prepare('DELETE FROM users WHERE email = :email');
+        $stmt = $this->pdo->prepare('DELETE FROM User WHERE email = :email');
         $stmt->execute(['email' => $email]);
 
         return $user;
@@ -98,7 +132,7 @@ final class UserRepository {
             throw new \InvalidArgumentException('Aucun utilisateur trouvé pour ce token.');
         }
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-        $stmt = $this->pdo->prepare('UPDATE users SET password = :password, reset_token = NULL, reset_token_expiry = NULL WHERE reset_token = :reset_token');
+        $stmt = $this->pdo->prepare('UPDATE User SET password = :password, reset_token = NULL, reset_token_expiry = NULL WHERE reset_token = :reset_token');
         $stmt->execute(['password' => $hashed_password,'reset_token' => $reset_token]);
         $id = $user->getId();
         $email = $user->getEmail();
@@ -114,7 +148,7 @@ final class UserRepository {
      * @return bool
      */
     public function setResetToken(string $email,string $reset_token,string $expiry): bool {
-        $stmt = $this->pdo->prepare('UPDATE users SET reset_token = :token, reset_token_expiry = :expiry WHERE email = :email');
+        $stmt = $this->pdo->prepare('UPDATE User SET reset_token = :token, reset_token_expiry = :expiry WHERE email = :email');
         return $stmt->execute(['token' => $reset_token, 'expiry' => $expiry,'email' => $email]);
     }
 
@@ -125,7 +159,7 @@ final class UserRepository {
      * @return User|null l'utilisateur trouvé, ou rien
      */
     public function findByToken(string $reset_token): ?User {
-        $stmt = $this->pdo->prepare('SELECT * FROM users WHERE reset_token = :token');
+        $stmt = $this->pdo->prepare('SELECT * FROM User WHERE reset_token = :token');
         $stmt->execute(['token' => $reset_token]);
         $user = $stmt->fetch(\PDO::FETCH_ASSOC);
         if (!$user) return null;
@@ -140,7 +174,7 @@ final class UserRepository {
      * @return string|null
      */
     public function verifyPasswordUsability(string $reset_token,string $password): ?string {
-        $stmt = $this->pdo->prepare('SELECT password FROM users WHERE reset_token = :reset_token');
+        $stmt = $this->pdo->prepare('SELECT password FROM User WHERE reset_token = :reset_token');
         $stmt->execute(['reset_token' => $reset_token]);
         $user = $stmt->fetch(\PDO::FETCH_ASSOC);
         if (password_verify($password, $user['password']))
@@ -158,7 +192,7 @@ final class UserRepository {
         if ($reset_token == null) return 'Il n\'existe aucun token.';
         $timezoneParis = new \DateTimeZone('Europe/Paris');
         $time_now = new \DateTimeImmutable('now',$timezoneParis );
-        $stmt = $this->pdo->prepare('SELECT reset_token_expiry FROM users WHERE reset_token = :reset_token');
+        $stmt = $this->pdo->prepare('SELECT reset_token_expiry FROM User WHERE reset_token = :reset_token');
         $stmt->execute(['reset_token' => $reset_token]);
         $result = $stmt->fetch(\PDO::FETCH_ASSOC);
         $expiry_date = new \DateTimeImmutable($result['reset_token_expiry'], $timezoneParis);

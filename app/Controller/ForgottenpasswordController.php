@@ -1,5 +1,6 @@
 <?php
 namespace App\Controller;
+use PDO;
 use App\Core\{View,Request,Response};
 use App\Model\UserRepository;
 use App\Model\UserMail;
@@ -11,12 +12,14 @@ final class ForgottenpasswordController
 {
     private View $view;
 
+    private UserRepository $repository;
     /**
-     * @param UserRepository $repository L'objet permettant des requêtes dans la base de données
+     * @param PDO $pdo Représente la connection entre la base de données et le site, pour faire fonctionner les requêtes dans la base
      * @param View $view La vue de la page
      */
-    public function __construct(private readonly UserRepository $repository, View $view) {
+    public function __construct(private PDO $pdo,View $view) {
         $this->view = $view;
+        $this->repository = new UserRepository($pdo);
     }
 
     /**
@@ -30,10 +33,9 @@ final class ForgottenpasswordController
     public function forgottenpasswordAction(Request $request): Response
     {
         $message = '';
-        if (!empty($request->post('email'))) {
-            $email = filter_var(trim($request->post('email')), FILTER_VALIDATE_EMAIL);
+            $email = $request->post('email');
             if (!$this->repository->emailExists($email)) {
-                $message = 'Si votre adresse e-mail est correcte, un email de réinitialisation a été envoyé.';
+                $message = 'Si votre adresse e-mail existe, un email de réinitialisation a été envoyé.';
             } else {
                 $reset_token = bin2hex(random_bytes(32));
                 $timezoneFrance = new \DateTimeZone('Europe/Paris');
@@ -45,10 +47,9 @@ final class ForgottenpasswordController
                 $userMail = new UserMail($email);
                 $content = $userMail->createResetPasswordMessage($email, $resetLink);
                 if ($userMail->sendMail($content)) {
-                    $message = 'Si votre adresse e-mail est correcte, un email de réinitialisation a été envoyé.';
+                    $message = 'Si votre adresse e-mail existe, un email de réinitialisation a été envoyé.';
                 } else $message = 'Une erreur est survenue lors de l\'envoi de l\'email.';
             }
-        }
         return $this->view->render('Forgottenpassword', ['message' => $message, 'formData' => $request->post]);
     }
 

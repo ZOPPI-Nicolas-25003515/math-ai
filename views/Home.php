@@ -7,7 +7,7 @@ use App\Tags\{Alert,Button,Form,Input,Layout,Link,Hypertext,Paragraph,Title,Cont
 
 echo (new Layout('MathAi',isset($loggedUser),[
 isset($loggedUser) ? new Title(
-        3,['Bonjour, ' . $loggedUser['email']]) : '',
+        3,['Bonjour, ' . $loggedUser['username']]) : '',
     new Container('div',[ new Title(
         1,['Accueil'])],''),
     new Paragraph(['Une application web interactive destinée aux lycéens, permettant d’explorer l’utilisation des intelligences artificielles génératives, et notamment des LLM, pour apprendre les mathématiques.'],'class=homeDescription'),

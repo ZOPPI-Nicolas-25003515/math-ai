@@ -16,9 +16,10 @@ use App\Controller\{HomeController,
     MentionsController,
     SitemapController,
     AiassistantController,
-    Profileresetpassword
+    ProfileresetpasswordController,
+    TeacherregisterController,
+    StudentregisterController,
 };
-use App\Model\UserRepository;
 
 
 $root = __DIR__ . '/..';
@@ -29,23 +30,25 @@ $env_path = $root. '/.env';
 Env::load($env_path);
 session_start();
 
-$repository = new UserRepository(Database::connect());
+$pdo = Database::connect();
 
 $view = new View($root . '/views', ['loggedUser' => $_SESSION['user'] ?? null]);
 
 $craft = [
     HomeController::class     => fn() => new HomeController($view),
-    LoginController::class      => fn() => new LoginController($repository, $view),
+    LoginController::class      => fn() => new LoginController($pdo, $view),
     LogoutController::class      => fn() => new LogoutController(),
-    RegisterController::class => fn() => new RegisterController($repository, $view),
-    ForgottenpasswordController::class => fn() => new ForgottenpasswordController($repository,$view),
-    ResetPasswordController::class => fn() => new ResetpasswordController($repository,$view),
-    SettingsController::class => fn() => new SettingsController($repository, $view),
+    RegisterController::class => fn() => new RegisterController($view),
+    StudentregisterController::class => fn() => new StudentregisterController($pdo,$view),
+    TeacherregisterController::class => fn() => new TeacherregisterController($pdo,$view),
+    ForgottenpasswordController::class => fn() => new ForgottenpasswordController($pdo,$view),
+    ResetPasswordController::class => fn() => new ResetpasswordController($pdo,$view),
+    SettingsController::class => fn() => new SettingsController($pdo, $view),
     ContactController::class => fn() => new ContactController($view),
     MentionsController::class => fn() => new MentionsController($view),
     SitemapController::class => fn() => new SitemapController($view),
     AiassistantController::class => fn() => new AiassistantController($view),
-    Profileresetpassword::class => fn() => new Profileresetpassword($repository)
+    ProfileresetpasswordController::class => fn() => new ProfileresetpasswordController($pdo)
 ];
 
 $router = new Router(require $root . '/app/Core/config/routes.php', $view, $craft);

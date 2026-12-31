@@ -14,8 +14,8 @@ echo new Layout ('Login',isset($loggedUser),
                     new Form('/login','post',[
                     new Container('ul',[
                             new Container('li',[
-                                new Label('email','email',['Adresse mail']),
-                                    new Input('email','email','email','required')
+                                new Label('id','id',['Adresse mail ou nom d\'utilisateur']),
+                                    new Input('text','id','id','required')
                             ],''),
                             new Container('li',[
                                 new Label('password','password',['Mot de passe']),

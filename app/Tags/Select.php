@@ -21,9 +21,9 @@ final class Select extends Component
 
         $items = '';
         foreach ($this->options as $value => $label) {
-            $v = $this->e((string) $value);
-            $l = $this->e((string) $label);
-            $sel = ((string) $value === $this->selected) ? ' selected' : '';
+            $v = $this->e($value);
+            $l = $this->e($label);
+            $sel = ($value === $this->selected) ? ' selected' : '';
             $items .= "<option value=\"{$v}\"{$sel}>{$l}</option>";
         }
 
