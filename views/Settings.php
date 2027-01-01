@@ -3,6 +3,7 @@ use App\Tags\{Alert,Button,Strong,Form,Input,Label,Layout,Link,Hypertext,Paragra
 
 /**
  * @var array $errors
+ * @var string $status
  */
 
 $showModal = !empty($errors);
@@ -23,7 +24,7 @@ echo new Layout('Paramètres',isset($loggedUser),[
                 new Paragraph([new Strong(['E-mail :']), $loggedUser['email'] ?? 'Vous n\'êtez pas connecté.'])
             ],'class=profileInfos'),
             new Container('li',[
-                new Paragraph([new Strong(['Statut :']), isset($loggedUser) ? 'Compte actif' : 'Non connecté'])
+                new Paragraph([new Strong(['Statut :']), isset($loggedUser) ? $status . ' actif' : 'Non connecté'])
             ],'class=profileInfos')
         ],'class=centeredPlaced')
     ],'class=infoCard'),

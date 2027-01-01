@@ -1,5 +1,6 @@
 <?php
 namespace App\Controller;
+use App\Model\Teacher;
 use App\Core\{Request, Response, View};
 use App\Model\UserRepository;
 use App\Validate\UserLoginValidate;
@@ -37,8 +38,10 @@ final class LoginController
         $userValidate = new UserLoginValidate($userId);
 
         $user = $userValidate->isEmail() ? $this->repository->findByEmail($userId) : $this->repository->findByUsername($userId);
+
         if ($user !== null && $user->verifyPassword($password)) {
-            $request->setSession('user', ['id' => $user->id, 'email' => $user->email, 'username' => $user->username]);
+            $status = $user instanceof Teacher ? 'teacher' : 'student';
+            $request->setSession('user', ['id' => $user->id, 'email' => $user->email, 'username' => $user->username, 'statut' => $statut]);
             return Response::redirect('/');
         }
         return $this->view->render('Login', ['errors' => ['Email ou mot de passe incorrect.']]);

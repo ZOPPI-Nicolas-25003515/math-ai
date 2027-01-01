@@ -53,7 +53,7 @@ final class StudentregisterController {
                     $request->setSession('id', $user->id);
                     $request->setSession('email', $user->email);
                     $request->setSession('name', $user->name);
-                    $request->setSession('user', ['id' => $user->id, 'email' => $user->email, 'username' => $user->username]);
+                    $request->setSession('user', ['id' => $user->id, 'email' => $user->email, 'username' => $user->username,'status' => 'Elève']);
                     return Response::redirect('/');
                 }
             }

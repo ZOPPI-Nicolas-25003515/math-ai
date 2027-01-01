@@ -110,4 +110,23 @@ class UserValidate
 
         return $errors;
     }
+
+    /**
+     * Une version allégée de checkAllEntries() pour la réinitialisation du mot de passe
+     *
+     * @return array<string> la liste des erreurs
+     */
+    public function checkPasswordEntries(): array {
+        $errors = [];
+
+        $error = $this->checkPasswordLength();
+        if ($error) $errors[] = $error;
+
+        $error = $this->checkPasswordMatching();
+        if ($error) $errors[] = $error;
+
+        return $errors;
+    }
+
+
 }

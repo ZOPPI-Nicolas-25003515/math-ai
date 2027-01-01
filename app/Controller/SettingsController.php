@@ -48,8 +48,8 @@ final class SettingsController {
      *
      * @return Response La réponse envoyée par la page pour afficher le corps html correspondant
      */
-    public function settingsForm(): Response
+    public function settingsForm(Request $request): Response
     {
-        return $this->view->render('Settings',['errors' => []]);
+        return $this->view->render('Settings',['errors' => [],'status' => $request->session('user')['status']]);
     }
 }
