@@ -20,6 +20,10 @@ public function __construct(
     public string $name,
 ) {}
 
+    public function addClassroom(Classroom $classroom): void {
+        $this->classrooms[] = $classroom;
+    }
+
     public function getId(): int
     {
         return $this->id;

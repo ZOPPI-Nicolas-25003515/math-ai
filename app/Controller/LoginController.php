@@ -1,9 +1,9 @@
 <?php
 namespace App\Controller;
-use PDO;
-use App\Core\{View,Request,Response};
+use App\Core\{Request, Response, View};
 use App\Model\UserRepository;
-use App\Model\UserLoginValidate;
+use App\Validate\UserLoginValidate;
+use PDO;
 
 /**
  * Contrôleur gérant la connexion utilisateur sur le site

@@ -1,9 +1,9 @@
 <?php
 namespace App\Controller;
-use PDO;
-use App\Core\{View,Request,Response};
+use App\Core\{Request, Response, View};
 use App\Model\UserRepository;
-use App\Model\UserValidate;
+use app\Validate\UserValidate;
+use PDO;
 
 /**
  * Contrôleur gérant la réinitialisation du mot de passe utilisateur
@@ -37,7 +37,7 @@ final class ResetpasswordController
         $userReset = new UserValidate($password, $confirmation);
 
         $errLength = $userReset->checkPasswordLength();
-        $errConf = $userReset->passwordConfirmation();
+        $errConf = $userReset->checkPasswordMatching();
         $errorPassUse = $this->repository -> verifyPasswordUsability($reset_token,$password);
         $errorToken = $this->repository->verifyToken($reset_token);
 

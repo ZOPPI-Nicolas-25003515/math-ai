@@ -1,9 +1,9 @@
 <?php
 namespace App\Controller;
-use PDO;
-use App\Core\{View,Request,Response};
+use App\Core\{Request, Response, View};
 use App\Model\UserRepository;
-use App\Model\UserInscriptionValidate;
+use App\Validate\UserValidate;
+use PDO;
 
 /**
  * Contrôleur gérant l'inscription d'élèves
@@ -30,8 +30,6 @@ final class StudentregisterController {
      */
     public function studentregisterAction(Request $request): Response
     {
-        $errors = [];
-
         if (!empty($request->post)) {
             $name = $request->post('name') ?? '';
             $surname = $request->post('surname') ?? '';
@@ -40,20 +38,8 @@ final class StudentregisterController {
             $password = $request->post('password') ?? '';
             $confirmation = $request->post('confirmation') ?? '';
 
-            $userValidate = new UserInscriptionValidate($name, $surname,$username,$email,$password,$confirmation);
-
-            $emailError = $userValidate->checkEmailValidity();
-            $passwordError = $userValidate->checkPasswordLength();
-            $confirmationError = $userValidate->passwordConfirmation();
-            $usernameError = $userValidate->checkUsernameValidity();
-            $nameError = $userValidate->checkNameValidity();
-
-            if (!empty($emailError)) $errors[] = $emailError;
-            if (!empty($passwordError)) $errors[] = $passwordError;
-            if (!empty($confirmationError)) $errors[] = $confirmationError;
-            if (!empty($nameError)) $errors[] = $nameError;
-            if (!empty($usernameError)) $errors[] = $usernameError;
-
+            $userValidate = new UserValidate($name, $surname,$username,$email,$password,$confirmation);
+            $errors = $userValidate->checkAllEntries();
 
             if (empty($errors)) {
                 if ($this->repository->emailExists($email)) {

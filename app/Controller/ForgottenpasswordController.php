@@ -1,9 +1,9 @@
 <?php
 namespace App\Controller;
-use PDO;
-use App\Core\{View,Request,Response};
+use App\Core\{Request, Response, View};
 use App\Model\UserRepository;
-use App\Model\UserMail;
+use App\Service\MailService;
+use PDO;
 
 /**
  * Contrôleur gérant la page pour demander la réinitialisation de son mot de passe
@@ -44,7 +44,7 @@ final class ForgottenpasswordController
                 $resetLink = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https://' : 'http://')
                     . ($_SERVER['HTTP_HOST'] ?? 'localhost')
                     . '/resetpassword?reset&token=' . urlencode($reset_token);
-                $userMail = new UserMail($email);
+                $userMail = new MailService($email);
                 $content = $userMail->createResetPasswordMessage($email, $resetLink);
                 if ($userMail->sendMail($content)) {
                     $message = 'Si votre adresse e-mail existe, un email de réinitialisation a été envoyé.';

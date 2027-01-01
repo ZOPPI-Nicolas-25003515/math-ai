@@ -1,20 +1,24 @@
 <?php
 namespace App\Model;
 
+use PDO;
+use App\Core\Database;
+
 /**
  * Classe permettant le lien entre une base de données pour faire des requêtes pour obtenir des informations sur des écoles dans cette dernière
  */
 final class SchoolRepository {
+
     /**
      * Ce qui permet la connexion avec la base de données
      */
     public \PDO $pdo;
 
     /**
-     * @param \PDO|null $pdo
+     * @param PDO|null $pdo
      */
     public function __construct(?\PDO $pdo = null) {
-        $this->pdo =$pdo ?? Database::getPdo();
+        $this->pdo = $pdo;
     }
 
     /**

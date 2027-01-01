@@ -1,13 +1,11 @@
 <?php
 namespace App\Controller;
+use App\Core\{Request, Response, View};
+use App\Model\ClassroomRepository;
 use App\Model\SchoolRepository;
-use App\Model\UserMail;
-use PDO;
-use App\Core\{View,Request,Response};
 use App\Model\TeacherRepository;
-use App\Model\TeacherInscriptionValidate;
-use App\Model\School;
-use App\Model\Classroom;
+use App\Validate\TeacherValidate;
+use PDO;
 
 /**
  * Contrôleur gérant l'inscription de professeurs
@@ -15,8 +13,20 @@ use App\Model\Classroom;
 final class TeacherregisterController {
     private View $view;
 
+    /**
+     * @var TeacherRepository pour créer des professeurs et récupérer leur données depuis la base
+     */
     private TeacherRepository $repository;
+
+    /**
+     * @var SchoolRepository pour créer des écoles et récupérer leur données depuis la base
+     */
     private SchoolRepository $schoolRepository;
+
+    /**
+     * @var ClassroomRepository pour créer des classes et récupérer leur données depuis la base
+     */
+    private ClassroomRepository $classroomRepository;
 
     /**
      * @param PDO $pdo Représente la connection entre la base de données et le site, pour faire fonctionner les requêtes dans la base
@@ -26,6 +36,7 @@ final class TeacherregisterController {
         $this->view = $view;
         $this->repository = new TeacherRepository($pdo);
         $this->schoolRepository = new SchoolRepository($pdo);
+        $this->classroomRepository = new ClassroomRepository($pdo);
     }
 
     /**
@@ -40,9 +51,8 @@ final class TeacherregisterController {
         $schoolList = [];
         $schoolList['0'] = '-- Choisissez une école --';
         foreach ($schools as $school) {
-            $schoolList[$school['id']] = $school['school_name'];
+            $schoolList[$school['id']] = $school['name'];
         }
-        $errors = [];
 
         if (!empty($request->post)) {
             $schoolId = $request->post('schoolList') ?? null;
@@ -54,22 +64,8 @@ final class TeacherregisterController {
             $password = $request->post('password') ?? '';
             $confirmation = $request->post('confirmation') ?? '';
 
-            $userValidate = new TeacherInscriptionValidate($schoolId,$newSchool,$name, $surname,$username,$email,$password,$confirmation);
-
-            $schoolError = $userValidate->checkSchoolChoice();
-            $emailError = $userValidate->checkEmailValidity();
-            $passwordError = $userValidate->checkPasswordLength();
-            $confirmationError = $userValidate->passwordConfirmation();
-            $usernameError = $userValidate->checkUsernameValidity();
-            $nameError = $userValidate->checkNameValidity();
-
-            if (!empty($schoolError)) $errors[] = $schoolError;
-            if (!empty($emailError)) $errors[] = $emailError;
-            if (!empty($passwordError)) $errors[] = $passwordError;
-            if (!empty($confirmationError)) $errors[] = $confirmationError;
-            if (!empty($nameError)) $errors[] = $nameError;
-            if (!empty($usernameError)) $errors[] = $usernameError;
-
+            $userValidate = new TeacherValidate($schoolId,$newSchool,$name, $surname,$username,$email,$password,$confirmation);
+            $errors = $userValidate->checkAllEntries();
 
             if (empty($errors)) {
                 if ($this->repository->emailExists($email)) {
@@ -79,8 +75,17 @@ final class TeacherregisterController {
                     $errors[] = 'Un compte existe déjà avec ce nom d\'utilisateur.';
                 }
                 else{
-                    $school = !empty($newSchool) ? $this->schoolRepository->createSchool($newSchool) : $this->schoolRepository->findById($schoolId)->id;
+                    $schoolId = (int)$schoolId;
+                    $school = !empty($newSchool) ? $this->schoolRepository->createSchool($newSchool) : $this->schoolRepository->findById($schoolId);
                     $user = $this->repository->createTeacher($name,$surname,$username,$email, $password);
+
+                    $classroom = $this->classroomRepository->createClassroom("Classe 1 de $name $surname",$user,$school);
+
+                    $user->addClassroom($classroom);
+                    $school->addClassroom($classroom);
+                    $user->addSchool($school);
+
+
                     $request->setSession('id', $user->id);
                     $request->setSession('email', $user->email);
                     $request->setSession('name', $user->name);

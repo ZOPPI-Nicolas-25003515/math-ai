@@ -2,6 +2,7 @@
 namespace App\Model;
 use Nette\Utils\DateTime;
 use Core\Database;
+use PDO;
 
 /**
  * Classe permettant le lien entre une base de données pour faire des requêtes utilisateur dans cette dernière
@@ -14,10 +15,10 @@ class UserRepository {
     public \PDO $pdo;
 
     /**
-     * @param \PDO|null $pdo
+     * @param PDO|null $pdo
      */
     public function __construct(?\PDO $pdo = null) {
-        $this->pdo =$pdo ?? Database::getPdo();
+        $this->pdo = $pdo;
     }
 
     /**

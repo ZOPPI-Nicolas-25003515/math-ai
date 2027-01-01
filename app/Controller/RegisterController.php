@@ -1,8 +1,6 @@
 <?php
 namespace App\Controller;
-use App\Core\{View,Request,Response};
-use App\Model\UserRepository;
-use App\Model\UserInscriptionValidate;
+use App\Core\{Response, View};
 
 /**
  * Contrôleur gérant l'inscription utilisateur : propose de créer un compte utilisateur ou professeur

@@ -1,13 +1,12 @@
 <?php
-namespace App\Model;
-use PHPMailer\PHPMailer\PHPMailer;
+namespace App\Service;
 use PHPMailer\PHPMailer\Exception;
-use PHPMailer\PHPMailer\SMTP;
+use PHPMailer\PHPMailer\PHPMailer;
 
 /**
  * Représente une requête d'envoi de mail sur le site
  */
-final class UserMail {
+final class MailService {
 
     /**
      * @param string $email l'adresse e-mail ou va être envoyé le mail

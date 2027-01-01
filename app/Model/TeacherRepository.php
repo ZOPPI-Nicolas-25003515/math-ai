@@ -10,10 +10,11 @@ final class TeacherRepository extends UserRepository {
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
         $stmt = $this->pdo->prepare('INSERT INTO User (name,surname,username,email, password) VALUES (:name, :surname, :username, :email, :password)');
         $stmt->execute(['name' => $name, 'surname' => $surname, 'username' => $username, 'email' => $email, 'password' => $hashed_password]);
-        $id = $this->pdo->lastInsertId();
-        $id = (int)$id;
-        $stmt = $this->pdo->prepare('INSERT INTO Teacher (user_id) VALUES (:id, :school_id)');
-        $stmt->execute(['id' => $id]);
-        return new Teacher ($id,$name,$surname,$username, $email, $hashed_password);
+        $userId = (int) $this->pdo->lastInsertId();
+        $stmt = $this->pdo->prepare('INSERT INTO Teacher (user_id) VALUES (:id)');
+        $stmt->execute(['id' => $userId]);
+        $id = (int) $this->pdo->lastInsertId();
+
+        return new Teacher ($userId,$id,$name,$surname,$username, $email, $hashed_password);
     }
 }

@@ -69,7 +69,7 @@ Utiliser un suffixe qui identifie la responsabilité d'une classe :
 
 Les objets métier gardent un nom de domaine, comme `User`. Pour tout nouveau
 code, préférer `Validator` pour une classe de validation et `Mailer` pour un
-composant d'envoi de courriels. `UserInscriptionValidate` et `UserMail` sont
+composant d'envoi de courriels. `UserValidate` et `MailService` sont
 des noms présents dans le code existant ; ne pas les reproduire pour de
 nouveaux composants.
 

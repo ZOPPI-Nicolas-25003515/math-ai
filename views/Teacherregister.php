@@ -56,7 +56,8 @@ echo new Layout ('Teacher register',isset($loggedUser),[
                                     new Container ('li',[
                                             new Label('school','school',['Ajoutez une école']),
                                             new Input('text','school','school',''),
-                                            new Label('school','school',['L\'école doit etre entrée de la manière suivante : Nom, Ville'])
+                                            new Label('school','school',['L\'école doit avoir la syntaxe suivante :']),
+                                            new Label('school','school',['Lycée Nom, Ville'])
                                         ]
                                     ),
                                 ])

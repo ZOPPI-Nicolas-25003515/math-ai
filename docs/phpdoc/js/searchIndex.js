@@ -1016,67 +1016,67 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/App-Model-User.html#property_passwordHash"
         },                {
-            "fqsen": "\\App\\Model\\UserInscriptionValidate",
+            "fqsen": "\\App\\Model\\UserValidate",
             "name": "UserInscriptionValidate",
             "summary": "V\u00E9rifie\u0020les\u0020entr\u00E9es\u0020dans\u0020les\u0020formulaires\u0020d\u0027inscription",
             "url": "classes/App-Model-UserInscriptionValidate.html"
         },                {
-            "fqsen": "\\App\\Model\\UserInscriptionValidate\u003A\u003A__construct\u0028\u0029",
+            "fqsen": "\\App\\Model\\UserValidate\u003A\u003A__construct\u0028\u0029",
             "name": "__construct",
             "summary": "",
             "url": "classes/App-Model-UserInscriptionValidate.html#method___construct"
         },                {
-            "fqsen": "\\App\\Model\\UserInscriptionValidate\u003A\u003AcheckEmailValidity\u0028\u0029",
+            "fqsen": "\\App\\Model\\UserValidate\u003A\u003AcheckEmailValidity\u0028\u0029",
             "name": "checkEmailValidity",
             "summary": "Regarde\u0020la\u0020validit\u00E9\u0020de\u0020l\u0027adresse\u0020e\u002Dmail\u0020entr\u00E9e\u0020\u003A\u0020si\u0020elle\u0020contient\u0020bien\u0020un\u0020\u0040,\u0020si\u0020le\u0020domaine\u0020est\u0020bon.",
             "url": "classes/App-Model-UserInscriptionValidate.html#method_checkEmailValidity"
         },                {
-            "fqsen": "\\App\\Model\\UserInscriptionValidate\u003A\u003AcheckPasswordLength\u0028\u0029",
+            "fqsen": "\\App\\Model\\UserValidate\u003A\u003AcheckPasswordLength\u0028\u0029",
             "name": "checkPasswordLength",
             "summary": "V\u00E9rifie\u0020si\u0020la\u0020taille\u0020du\u0020mot\u0020de\u0020passe\u0020est\u0020suffisante",
             "url": "classes/App-Model-UserInscriptionValidate.html#method_checkPasswordLength"
         },                {
-            "fqsen": "\\App\\Model\\UserInscriptionValidate\u003A\u003ApasswordConfirmation\u0028\u0029",
+            "fqsen": "\\App\\Model\\UserValidate\u003A\u003ApasswordConfirmation\u0028\u0029",
             "name": "passwordConfirmation",
             "summary": "V\u00E9rifie\u0020si\u0020le\u0020mot\u0020de\u0020passe\u0020et\u0020la\u0020confirmation\u0020sont\u0020bien\u0020les\u0020m\u00EAmes",
             "url": "classes/App-Model-UserInscriptionValidate.html#method_passwordConfirmation"
         },                {
-            "fqsen": "\\App\\Model\\UserInscriptionValidate\u003A\u003A\u0024email",
+            "fqsen": "\\App\\Model\\UserValidate\u003A\u003A\u0024email",
             "name": "email",
             "summary": "",
             "url": "classes/App-Model-UserInscriptionValidate.html#property_email"
         },                {
-            "fqsen": "\\App\\Model\\UserInscriptionValidate\u003A\u003A\u0024password",
+            "fqsen": "\\App\\Model\\UserValidate\u003A\u003A\u0024password",
             "name": "password",
             "summary": "",
             "url": "classes/App-Model-UserInscriptionValidate.html#property_password"
         },                {
-            "fqsen": "\\App\\Model\\UserInscriptionValidate\u003A\u003A\u0024confirmation",
+            "fqsen": "\\App\\Model\\UserValidate\u003A\u003A\u0024confirmation",
             "name": "confirmation",
             "summary": "",
             "url": "classes/App-Model-UserInscriptionValidate.html#property_confirmation"
         },                {
-            "fqsen": "\\App\\Model\\UserMail",
+            "fqsen": "\\App\\Model\\MailService",
             "name": "UserMail",
             "summary": "Repr\u00E9sente\u0020une\u0020requ\u00EAte\u0020d\u0027envoi\u0020de\u0020mail\u0020sur\u0020le\u0020site",
             "url": "classes/App-Model-UserMail.html"
         },                {
-            "fqsen": "\\App\\Model\\UserMail\u003A\u003A__construct\u0028\u0029",
+            "fqsen": "\\App\\Model\\MailService\u003A\u003A__construct\u0028\u0029",
             "name": "__construct",
             "summary": "",
             "url": "classes/App-Model-UserMail.html#method___construct"
         },                {
-            "fqsen": "\\App\\Model\\UserMail\u003A\u003AsendMail\u0028\u0029",
+            "fqsen": "\\App\\Model\\MailService\u003A\u003AsendMail\u0028\u0029",
             "name": "sendMail",
             "summary": "M\u00E9thode\u0020principale.\u0020Envoie\u0020le\u0020mail\u0020\u00E0\u0020l\u0027adresse\u0020demand\u00E9e\u0020et\u0020doit\u0020r\u00E9cup\u00E9rer\u0020les\u0020informations\u0020dans\u0020\u0024_ENV",
             "url": "classes/App-Model-UserMail.html#method_sendMail"
         },                {
-            "fqsen": "\\App\\Model\\UserMail\u003A\u003AcreateResetPasswordMessage\u0028\u0029",
+            "fqsen": "\\App\\Model\\MailService\u003A\u003AcreateResetPasswordMessage\u0028\u0029",
             "name": "createResetPasswordMessage",
             "summary": "Cr\u00E9\u00E9\u0020le\u0020message\u0020de\u0020r\u00E9initialisation\u0020du\u0020mot\u0020de\u0020passe\u0020et\u0020range\u0020tout\u0020dans\u0020une\u0020liste",
             "url": "classes/App-Model-UserMail.html#method_createResetPasswordMessage"
         },                {
-            "fqsen": "\\App\\Model\\UserMail\u003A\u003A\u0024email",
+            "fqsen": "\\App\\Model\\MailService\u003A\u003A\u0024email",
             "name": "email",
             "summary": "",
             "url": "classes/App-Model-UserMail.html#property_email"
